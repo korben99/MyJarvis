@@ -38,6 +38,8 @@ from config import (
     USER_CHILDREN,
     USER_CODES,
     USER_TIMEZONES,
+    USER_URL_CHAR_BUDGET,
+    USER_URL_MAX_CHARS,
 )
 from deps import (
     GOOGLE_CHAR_BUDGET,
@@ -320,7 +322,13 @@ def build_context(
         )
         logger.warning("web: internet unavailable — injecting error context")
     elif web_results:
-        web_selected = trim_chunks(web_results, WEB_CHAR_BUDGET, text_key="body", max_item_chars=3000)
+        # Les liens collés sont placés en tête de web_results par le routeur de chat.
+        _web_budget, _web_item_max = (
+            (USER_URL_CHAR_BUDGET, USER_URL_MAX_CHARS)
+            if web_results[0].get("user_url")
+            else (WEB_CHAR_BUDGET, 3000)
+        )
+        web_selected = trim_chunks(web_results, _web_budget, text_key="body", max_item_chars=_web_item_max)
         if web_selected:
             web_lines = []
             for i, body in enumerate(web_selected):
@@ -332,7 +340,7 @@ def build_context(
             "web recall %d/%d (budget=%d)",
             len(web_selected),
             len(web_results),
-            WEB_CHAR_BUDGET,
+            _web_budget,
         )
 
     # 2. RAG
@@ -544,19 +552,24 @@ def build_context(
     if not context_parts:
         return ""
 
+    # Une page collée s'ajoute au budget global au lieu de l'occuper : sinon elle évincerait
+    # profil, mémoire et agenda, qui servent justement à la commenter.
+    _total_budget = TOTAL_CONTEXT_BUDGET
+    if _web_section and web_results[0].get("user_url"):
+        _total_budget += len(_web_section)
     assembled = "\n\n".join(context_parts)
-    if len(assembled) > TOTAL_CONTEXT_BUDGET:
+    if len(assembled) > _total_budget:
         # Drop complete sections from the front, in context_parts order (documents →
         # memory → calendar → gmail → portfolio → alerts → self), web always last —
         # instead of slicing at a char boundary: a raw cut leaves unclosed XML tags
         # that confuse Qwen3.6's context parsing.
         _original_count = len(context_parts)
-        while len(context_parts) > 1 and len("\n\n".join(context_parts)) > TOTAL_CONTEXT_BUDGET:
+        while len(context_parts) > 1 and len("\n\n".join(context_parts)) > _total_budget:
             context_parts.pop(0)
         assembled = "\n\n".join(context_parts)
         logger.warning(
             "Context over global budget (%d chars): dropped %d section(s) — consider raising TOTAL_CONTEXT_BUDGET",
-            TOTAL_CONTEXT_BUDGET,
+            _total_budget,
             _original_count - len(context_parts),
         )
     return assembled

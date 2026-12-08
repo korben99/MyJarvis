@@ -38,6 +38,7 @@ from config import (
     ROUTER_API_URL,
     ROUTER_MODEL,
     TAVILY_API_KEY,
+    USER_URL_MAX_CHARS,
 )
 from helpers import WEATHER_CODES, call_llm_async, extract_llm_json, fmt_date_fr, get_logger
 from prompts import get_prompt
@@ -382,7 +383,7 @@ def _ddg_text_sync(query: str, max_results: int) -> list[dict]:
     return results
 
 
-async def _fetch_via_jina(url: str) -> str:
+async def _fetch_via_jina(url: str, max_chars: int = _PAGE_MAX_CHARS) -> str:
     """Fallback fetch via Jina reader (r.jina.ai).
 
     Handles Cloudflare-protected pages, JS-rendered content, and most 403s.
@@ -408,7 +409,7 @@ async def _fetch_via_jina(url: str) -> str:
             text = resp.text.strip()
             logger.debug("Jina fetch %s → %d chars", url, len(text))
             if len(text) > 100:  # Jina sometimes returns tiny error pages
-                return text[:_PAGE_MAX_CHARS]
+                return text[:max_chars]
     except Exception as exc:
         logger.debug("Jina fetch failed for %s: %s", url, exc)
     return ""
@@ -525,7 +526,7 @@ async def fetch_user_urls(urls: list[str], max_urls: int = 3) -> list[dict]:
         try:
             resp = await _HTTP.get(url, timeout=_PAGE_FETCH_TIMEOUT)
             if resp.status_code == 403:
-                text = await _fetch_via_jina(url)
+                text = await _fetch_via_jina(url, USER_URL_MAX_CHARS)
                 if text:
                     return text, ""
                 return "", "accès refusé (HTTP 403) — le site bloque les requêtes automatiques"
@@ -534,9 +535,9 @@ async def fetch_user_urls(urls: list[str], max_urls: int = 3) -> list[dict]:
             ct = resp.headers.get("content-type", "").lower()
             if not any(x in ct for x in ("html", "text/plain")):
                 return "", f"type de contenu non supporté ({ct})"
-            text = _extract_text_from_html(resp.text)
+            text = _extract_text_from_html(resp.text, USER_URL_MAX_CHARS)
             if not text:
-                text = await _fetch_via_jina(url)
+                text = await _fetch_via_jina(url, USER_URL_MAX_CHARS)
                 if text:
                     return text, ""
                 return "", "page vide ou contenu non extractible (JavaScript requis ?)"
@@ -544,7 +545,7 @@ async def fetch_user_urls(urls: list[str], max_urls: int = 3) -> list[dict]:
         except Exception as exc:
             # On timeout/connection errors try Jina as fallback (bypasses bot-protection)
             if any(t in type(exc).__name__ for t in ("Timeout", "Connect")):
-                text = await _fetch_via_jina(url)
+                text = await _fetch_via_jina(url, USER_URL_MAX_CHARS)
                 if text:
                     return text, ""
             msg = str(exc)
@@ -555,7 +556,7 @@ async def fetch_user_urls(urls: list[str], max_urls: int = 3) -> list[dict]:
     for url, (text, error) in zip(urls, fetches):
         if text:
             first_line = next((ln.strip() for ln in text.splitlines() if ln.strip()), url)
-            results.append({"title": first_line[:120], "body": text, "url": url})
+            results.append({"title": first_line[:120], "body": text, "url": url, "user_url": True})
             logger.info("Fetched user-provided URL: %s (%d chars)", url, len(text))
         else:
             logger.warning("Could not fetch user-provided URL: %s — %s", url, error)

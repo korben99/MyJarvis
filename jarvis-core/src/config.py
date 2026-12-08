@@ -501,6 +501,13 @@ AGENT_READ_MAX_CHARS = int(os.getenv("AGENT_READ_MAX_CHARS", "32000"))
 # dates de 2024/2025 sur des faits de 2026.
 AGENT_PAGE_MAX_CHARS = int(os.getenv("AGENT_PAGE_MAX_CHARS", "14000"))
 
+# Plafonds d'un lien collé par l'utilisateur dans le chat : par page, puis pour l'ensemble
+# des liens d'un message. Ils remplacent WEB_CHAR_BUDGET et le plafond par résultat de
+# build_context, calibrés pour des extraits de recherche : un lien collé est le sujet du
+# message, et le couper au tiers laisse le modèle commenter un article qu'il n'a pas lu.
+USER_URL_MAX_CHARS = int(os.getenv("USER_URL_MAX_CHARS", "24000"))
+USER_URL_CHAR_BUDGET = int(os.getenv("USER_URL_CHAR_BUDGET", "48000"))
+
 # Score minimal pour qu'un extrait de la base documentaire soit rendu à l'agent.
 # Le bruit coûte plus cher ici qu'au chat : un extrait faiblement pertinent y est au pire
 # une phrase de trop dans un contexte que l'utilisateur relit, alors que l'agent ne peut

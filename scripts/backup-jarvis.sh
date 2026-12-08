@@ -66,12 +66,21 @@ rsync -a --stats \
   --exclude="RAGData/"           \
   --exclude="venv/"              \
   --exclude="venv-*/"            \
+  --exclude=".venv*/"            \
   --exclude="logs/"              \
   --exclude="__pycache__/"       \
   --exclude="*.pyc"              \
   --exclude=".git/"              \
   --exclude="jarvis-core/JarvisData/model_cache/" \
   --exclude="RouterData/adapters/*/fused_*/" \
+  --exclude="RESEARCH/**/*.safetensors" \
+  --exclude="RESEARCH/**/*.gguf"       \
+  --exclude="RESEARCH/**/*.bin"        \
+  --exclude="RESEARCH/**/*.pt"         \
+  --exclude="RESEARCH/**/*.pth"        \
+  --exclude="RESEARCH/**/*.ckpt"       \
+  --exclude="RESEARCH/**/*.onnx"       \
+  --exclude="RESEARCH/**/*.npz"        \
   "$JARVIS_DIR/" "$CODE_DEST/" 2>>"$LOG" || RSYNC_RC=$?
 
 # rsync 24 = des fichiers ont disparu pendant la copie (logs/caches d'un système vivant),
