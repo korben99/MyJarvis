@@ -68,6 +68,15 @@ _FRAME = re.compile(
 _HORODATAGE = re.compile(r"(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})")
 # Ligne finale d'un traceback : « ValueError: message ». Le nom peut être qualifié.
 _EXCEPTION = re.compile(r"^([A-Za-z_][\w.]*(?:Error|Exception|Warning)):\s*(.*)$", re.M)
+# Perte de connexion à Redis ou à Qdrant. Ces services tournent en conteneurs : un
+# redémarrage (mise à jour d'image, reprise après coupure) lève ces exceptions dans tout code
+# qui les appelle à cet instant. Le défaut est dans l'infrastructure, pas dans la frame
+# désignée, et en faire un constat enverrait l'agent « corriger » un fichier sain.
+_SERVICE_INDISPONIBLE = re.compile(
+    r"^(?:redis\.exceptions\.(?:ConnectionError|TimeoutError)"
+    r"|qdrant_client\.[\w.]*ResponseHandlingException)\b",
+    re.M,
+)
 
 # Entrée ajoutée à la main : un titre, qui EST le constat, puis ses champs.
 _ENTETE = re.compile(r"^###\s+(?P<titre>.+?)\s*$")
@@ -201,7 +210,7 @@ def _depuis_tracebacks(texte: str) -> list[dict]:
         # La frame la plus INTERNE du projet : les suivantes appartiennent aux
         # bibliothèques, et la première n'est que le point d'entrée.
         frames = _FRAME.findall(bloc[:_BLOC_MAX_CARS])
-        if not frames:
+        if not frames or _SERVICE_INDISPONIBLE.search(bloc[:_BLOC_MAX_CARS]):
             continue
         fichier, ligne = frames[-1]
         chemin = os.path.join("jarvis-core", "src", fichier)

@@ -228,6 +228,21 @@ class TestDepuisLeJournal:
     def test_un_traceback_trop_vieux_est_ignore(self, journal_lisible):
         assert constats._depuis_tracebacks(_TRACEBACK.replace(_HIER, "2020-01-01")) == []
 
+    @pytest.mark.parametrize("exception", [
+        "redis.exceptions.ConnectionError: Error 61 connecting to localhost:6379. Connection refused.",
+        "redis.exceptions.ConnectionError: Connection closed by server.",
+        "qdrant_client.http.exceptions.ResponseHandlingException: [Errno 61] Connection refused",
+    ])
+    def test_une_perte_de_connexion_redis_ou_qdrant_est_ignoree(self, journal_lisible, exception):
+        """Un redémarrage de conteneur n'est pas un défaut du fichier qui l'a subi."""
+        assert constats._depuis_tracebacks(_TRACEBACK.replace("KeyError: 'reason'", exception)) == []
+
+    def test_une_autre_erreur_redis_reste_un_constat(self, journal_lisible):
+        """Seule la perte de connexion est écartée : une commande mal formée est du code."""
+        trouves = constats._depuis_tracebacks(_TRACEBACK.replace(
+            "KeyError: 'reason'", "redis.exceptions.ResponseError: wrong number of arguments"))
+        assert len(trouves) == 1
+
     def test_deux_occurrences_se_regroupent(self, journal_lisible):
         """Sinon la liste se remplirait de doublons et le cooldown ne tiendrait sur aucun."""
         trouves = constats._depuis_tracebacks(_TRACEBACK + _TRACEBACK)

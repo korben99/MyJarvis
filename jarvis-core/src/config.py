@@ -644,6 +644,15 @@ AUTOCODE_HOUR = int(os.getenv("AUTOCODE_HOUR", "2"))
 AUTOCODE_MAX_STEPS = int(os.getenv("AUTOCODE_MAX_STEPS", "40"))
 AUTOCODE_TIMEOUT_MINUTES = int(os.getenv("AUTOCODE_TIMEOUT_MINUTES", "90"))
 
+# Réflexion par pas, pour la seule origine `autocode`. Un pas d'autocoding tranche un
+# diagnostic sur du code : à AGENT_THINKING_BUDGET, la réflexion est coupée de force
+# précisément sur les pas où l'agent décide ce qu'est le défaut. L'argument de latence qui
+# borne AGENT_THINKING_BUDGET ne vaut pas ici, rien ne dispute le GPU à 2 h du matin.
+# Le plafond du pas inclut la réflexion : il garde la même marge de sortie que
+# AGENT_STEP_MAX_TOKENS, sinon l'appel d'outil serait tronqué derrière une réflexion pleine.
+AUTOCODE_THINKING_BUDGET = int(os.getenv("AUTOCODE_THINKING_BUDGET", "3000"))
+AUTOCODE_STEP_MAX_TOKENS = int(os.getenv("AUTOCODE_STEP_MAX_TOKENS", "4200"))
+
 # Au-delà, le patch est rejeté mécaniquement. La consigne est « correctif chirurgical » :
 # un diff qui déborde n'est pas un gros correctif, c'est un correctif qui a dérivé.
 AUTOCODE_MAX_DIFF_LINES = int(os.getenv("AUTOCODE_MAX_DIFF_LINES", "200"))

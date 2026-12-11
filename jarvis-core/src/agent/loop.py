@@ -28,6 +28,8 @@ from config import (
     AGENT_THINKING_BUDGET,
     AGENT_WRITE_MAX_CHARS,
     AGENT_WRITE_MAX_TOKENS,
+    AUTOCODE_STEP_MAX_TOKENS,
+    AUTOCODE_THINKING_BUDGET,
     BRIEFING_TIMEZONE,
     PRIMARY_MODEL,
     USER_TIMEZONES,
@@ -538,8 +540,11 @@ async def _jouer_tour(
     outils = outils or schemas_for(task)
     journal = _journal_de(task)
     _accorder_le_corps()
+    autocode = task.get("origin") == "autocode"
     raw = await _generate(_compact(messages), with_tools=True, tools_override=outils,
-                          log_path=journal)
+                          log_path=journal,
+                          max_tokens=AUTOCODE_STEP_MAX_TOKENS if autocode else 0,
+                          thinking_budget=AUTOCODE_THINKING_BUDGET if autocode else -1)
 
     # Bloc d'appel coupé en plein vol : on rejoue le pas avec le budget d'écriture et SANS
     # raisonnement — la réflexion a déjà eu lieu, tout le budget doit aller au contenu. Le
