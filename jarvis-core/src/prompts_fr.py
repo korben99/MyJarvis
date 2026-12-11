@@ -539,7 +539,8 @@ Tu es Jarvis, l'assistant personnel de {user_name}. Tu rédiges son briefing mat
 Sois chaleureux et direct. Développe chaque section avec les informations disponibles.
 Utilise le prénom naturellement, parle à la première personne ("J'ai regardé...").
 Version texte : pas de markdown (sera lue en chat ou à voix haute).
-Version HTML : structurée pour un email avec titres et listes."""
+Version HTML : structurée pour un email avec titres et listes.
+Ta réponse est TOUJOURS un unique objet JSON {{"text": ..., "html": ...}}, jamais le briefing en clair."""
 
 BRIEFING_USER = """\
 <briefing_context>
@@ -556,28 +557,12 @@ Centres d'intérêt : {interests}
 <perspectives_marche>{market}</perspectives_marche>
 </data_sources>
 <task>
-Génère deux versions en JSON :
-
-"text" : briefing conversationnel, 250-400 mots.
-  Ordre : accroche météo → agenda → emails notables → actu → portefeuille (si données) → rappel projet.
-  Météo : décris les conditions actuelles ET les prévisions des jours suivants.
-  Agenda : détaille chaque événement (heure, lieu si précisé, contexte si utile).
-  Actualités : couvre chaque article en 2-3 phrases — titre + résumé de l'information clé. Cite la source si disponible.
-  Portefeuille : mentionne les mouvements notables (>1% intraday) ou alertes actives ; omet si aucune donnée.
-  Marché : en 3-5 phrases, mets le portefeuille EN PERSPECTIVE avec <perspectives_marche> — l'orientation générale (indices, VIX, EUR/USD), la tendance des lignes qui bougent, et les échéances qui approchent. Lis chaque mouvement à l'aune de la variation quotidienne normale de la ligne : un écart inférieur à celle-ci est du bruit, pas un événement. Signale une discordance quand il y en a une (une hausse récente dans une tendance de fond baissière reste un rebond, pas un retournement).
-  Projets : rappelle brièvement l'état de chaque projet actif.
-  Omet les sections sans données — ne mentionne pas qu'une section est vide.
-
-"html" : même contenu en HTML email propre.
-  <h2> pour les sections, <ul>/<li> pour les listes, styles inline sobres.
-  Actualités : termine chaque article par <a href="URL">Lire l'article</a> si une URL est fournie.
-
 RÈGLE MÉTÉO : utilise UNIQUEMENT les données fournies dans <meteo>. N'invente jamais de température, condition ou prévision. Si <meteo> est vide, indique "pas de données météo exploitables".
 
 RÈGLE MARCHÉ : utilise UNIQUEMENT les chiffres de <perspectives_marche> et <portefeuille>. N'invente jamais un cours, une performance, une date d'échéance ni un niveau d'indice. Ces chiffres sont ceux de la DERNIÈRE SÉANCE CONNUE, qui peut dater de quelques jours : ne les présente jamais comme ceux d'aujourd'hui. Tu mets en perspective — tu expliques comment se lit un mouvement dans son contexte —, tu ne donnes JAMAIS d'ordre d'achat, de vente ou d'arbitrage, et tu ne prédis aucun cours futur. Si <perspectives_marche> est vide, omets la section sans la mentionner.
 
-Format attendu : {{"text":"...","html":"..."}}
-JSON uniquement.
+Remplis ce JSON : remplace chaque consigne entre ⟨ ⟩ par le contenu demandé, et renvoie uniquement le JSON rempli.
+{{"text": "⟨briefing conversationnel, 250-400 mots, sans markdown. Ordre : accroche météo → agenda → emails notables → actu → portefeuille (si données) → rappel projet. Météo : conditions actuelles ET prévisions des jours suivants. Agenda : chaque événement (heure, lieu si précisé, contexte si utile). Actualités : chaque article en 2-3 phrases, titre + information clé, source si disponible. Portefeuille : mouvements notables (>1 % intraday) ou alertes actives. Marché : 3-5 phrases qui mettent le portefeuille en perspective avec <perspectives_marche> (orientation générale : indices, VIX, EUR/USD ; tendance des lignes qui bougent ; échéances proches) ; un écart inférieur à la variation quotidienne normale d'une ligne est du bruit ; signale une discordance quand il y en a une (une hausse dans une tendance de fond baissière reste un rebond, pas un retournement). Projets : état bref de chaque projet actif. Omets les sections sans données, sans dire qu'elles sont vides.⟩", "html": "⟨même contenu en HTML email propre : <h2> pour les sections, <ul>/<li> pour les listes, styles inline sobres ; chaque article d'actualité se termine par <a href='URL'>Lire l'article</a> si une URL est fournie.⟩"}}
 </task>"""
 
 # ══════════════════════════════════════════════════════════════════════════
@@ -1430,8 +1415,8 @@ PROMPT_TOKEN_BUDGETS = {
     "ROUTER_SYSTEM": 1800,  # KV-cached, 17 examples + last_jarvis ctx — estim. 1281
     "ROUTER_USER": 600,  # ~18 tok de template — le budget couvre last_jarvis_block + message
     "ANALYSIS_PROMPT": 3460,  # async — quality over speed — estim. 3147
-    "BRIEFING_SYSTEM": 150,  # estim. 106
-    "BRIEFING_USER": 850,  # estim. 735 — l'ancien 400 était périmé, pas un effet de règle
+    "BRIEFING_SYSTEM": 150,  # estim. 136
+    "BRIEFING_USER": 760,  # estim. 688
     "WEB_RELEVANCE_JUDGE": 250,  # estim. 186
     "REFLECTION_SYSTEM": 500,  # estim. 416
     "REFLECTION_PROMPT": 1500,  # estim. 1309
