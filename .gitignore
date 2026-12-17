@@ -15,6 +15,9 @@ TradeData/
 RouterData/
 jarvis-core/test/
 jarvis-core/JarvisData/
+# Corpus du routeur tier 0 : messages réels. Couvert par la ligne précédente, nommé pour le
+# rester si elle change. Régénérable par scripts/build_embed_corpus.py.
+embed_router_corpus.jsonl
 xcuserdata/
 DerivedData/
 

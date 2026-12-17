@@ -75,8 +75,9 @@ v1 through v3 so that a comparison means something. Every improvement came from 
 |---|---|---|---|
 | **v1** | 443 | labels merged from 5 heterogeneous routers | failed — dataset was 97-100 % `null` on every extraction field and 87 % `memory`; the model collapsed onto the majority class |
 | **v2** | 698 | relabelled by the 35 B then arbitrated by hand; `memory` brought down 87 % → 44.8 %; every field ≥ 3.7 % | 88 % on its validation; no majority collapse, no length confound (84 % beyond 130 characters) |
-| **v3** | 730 | topic coverage: +12 internal-state examples (CVE, vitals, backups), +12 on valuing an asset considered for purchase, +8 long messages to break the class/length correlation the rebalancing had introduced; `ROUTER_SYSTEM` gained one `{"intents":["web","portfolio"]}` example | in production as `-v3-6bit` |
-| **v4** | in preparation | output gains `web_query`, the search-engine query, on 100 % of `web` examples; input gains `<last_jarvis>` (none in v3's corpus), cut head + tail at 2000 characters; real messages with their antecedent, relabelled by the 35 B and reviewed by hand | — |
+| **v3** | 730 | topic coverage: +12 internal-state examples (CVE, vitals, backups), +12 on valuing an asset considered for purchase, +8 long messages to break the class/length correlation the rebalancing had introduced; `ROUTER_SYSTEM` gained one `{"intents":["web","portfolio"]}` example | 28/37 without context, 4/14 with; replaced by v4b |
+| **v4** | 936 | output gains `web_query`, the search-engine query, on 100 % of `web` examples; input gains `<last_jarvis>` (none in v3's corpus), cut head + tail at 2000 characters; real messages with their antecedent, relabelled by the 35 B and reviewed by hand | 32/37, 12/14, but copied names and queries come out misspelt even with greedy decoding; not overfitting (the checkpoint at the validation minimum does worse) |
+| **v4b** | 936 | v4 with LoRA scale 20 → 10, nothing else | 35/37, 14/14, names copied intact; same score after 6-bit quantisation; in production as `-v4b-6bit` |
 
 v1's real weakness was never the tuning. v2's was not a collapse either — it was **topic
 coverage**: out of 698 examples, zero concerned Jarvis's own technical state and zero
@@ -96,7 +97,9 @@ Hyperparameters, constant from v1 to v3: `fine_tune_type: lora`, `num_layers: 8`
 `batch_size: 4`, `iters: 550`, `learning_rate: 2e-4`, `optimizer: adamw`,
 `max_seq_length: 2048`, rank 8, scale 20.0, dropout 0.05, `seed: 0`. v4 keeps them, except
 `max_seq_length: 2560` (prompt + 2000-character `<last_jarvis>` would be cut at 2048) and
-`iters` scaled to keep v3's ~3.35 epochs on a larger corpus. Training always runs on
+`iters` scaled to keep v3's ~3.35 epochs on a larger corpus. v4b also halves the scale
+(`lora_config_v4b.yaml`): v4 must copy text from its input into `web_query`, and at
+scale 20 the adapter distorts the copied tokens. Training always runs on
 the **bf16** base; the deployment quantisation is decided afterwards, by measurement — the
 memory of that decision is that 8-bit went to production and bf16 bought nothing.
 
@@ -156,6 +159,7 @@ The v4 pipeline, in order:
 |---|---|
 | `routing_samples.jsonl` | raw collector output — every routing decision logged in production, with `last_jarvis` up to 8000 characters since v4 |
 | `routing_samples_arbitre.jsonl` | v2/v3 real corpus: relabelled by the 35 B, disagreements arbitrated by hand |
+| `train.jsonl` + `valid.jsonl` → `jarvis-core/JarvisData/embed_router_corpus.jsonl` | the Tier 0 embedding prototypes (`EMBED_ROUTER_CORPUS`, **read by the service**, outside git because it holds real messages): real messages without context, simulated ones excluded, rebuilt by `scripts/build_embed_corpus.py`. Missing file = Tier 0 falls back to its 140 built-in phrases and threshold 0.74 |
 | `exemples_simules.py` · `.jsonl` | hand-written examples for the families the real corpus lacks |
 | `web_queries_v3.tsv` | hand-written `web_query` for every `web` example of the v3 corpus, or `EXCLURE` |
 | `extraire_contextes.py` → `contextes_reels.jsonl` | real messages with their full antecedent |
@@ -164,11 +168,12 @@ The v4 pipeline, in order:
 | `exemples_contextuels.py` · `.jsonl` | hand-written examples with `<last_jarvis>` |
 | `schema_v4.py` | single source for normalisation, target serialisation and the user turn |
 | `build_dataset_v4.py` | assembles `train.jsonl` + `valid.jsonl` |
-| `lora_config_v{3,4}.yaml` · `entrainer_v4.py` | training configs (the header states what changed) and the memory-capped launcher |
+| `lora_config_v{3,4,4b}.yaml` · `entrainer_v4.py` | training configs (the header states what changed) and the memory-capped launcher |
 | `router_system_v{3,4}.txt` | each version's frozen prompt |
 | `evaluer_routeur.py` · `fixtures_validation.jsonl` · `fixtures_contexte.py` | evaluation |
 | `check_frontiere.py` | boundary cases between `rag` and `memory` |
-| `adapters/qwen25-1.5b-router-v3/` | the LoRA adapter in production |
+| `adapters/qwen25-1.5b-router-v4b/` | the LoRA adapter in production (`fused_bf16/` → `models/hub/Qwen2.5-1.5B-router-v4b-6bit`) |
+| `adapters/qwen25-1.5b-router-v3/` · `-v4/` · `-v4-it423/` | previous adapters; v3 is the fallback |
 
 ## Where it sits in the request path
 
