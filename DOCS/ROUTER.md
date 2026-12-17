@@ -17,9 +17,9 @@ without retraining degrades the router instead of improving it.
 
 ## It is French-only
 
-`build_dataset_v2.py` imports `ROUTER_SYSTEM` and `ROUTER_USER` from `prompts`, which
-resolves to the **French** set, and writes them into every line of `train.jsonl`. There has
-never been an English training run.
+The training prompt is French: `router_system_v4.txt` (and v3's before it, imported from
+`prompts_fr`) is written into every line of `train.jsonl`. There has never been an English
+training run.
 
 So on `JARVIS_LANG=en` the router is served `prompts_en.ROUTER_SYSTEM` — a prompt this LoRA
 has never seen. The router is, in practice, francophone: an English instance runs it out of
@@ -44,9 +44,11 @@ The cost of drift is measured, twice, on this very model:
 | One example added to `ROUTER_SYSTEM`, no retrain (v2, 18/08) | validation **88 % → 82 %** |
 | v2 evaluated with v3's prompt instead of its own (31/08) | **−6 points**, same cause |
 
-Both are recorded in `lora_config_v3.yaml` and `compare_v2_v3.py`. This is why
-`router_system_v2.txt` exists: each version's prompt is kept as an artefact of that version,
-so an older adapter can still be evaluated on the text it was trained with.
+Both are recorded in `lora_config_v3.yaml`. This is why `router_system_v3.txt` and
+`router_system_v4.txt` exist: each version's prompt is kept as an artefact of that version,
+so an older adapter can still be evaluated on the text it was trained with. The same holds
+for the size of `<last_jarvis>` (`ROUTER_LAST_JARVIS_CHARS`): it is part of the input
+distribution, 600 for v3 (which never saw the block in training) and 2000 for v4.
 
 ### Guard rails now in place
 
@@ -56,8 +58,10 @@ so an older adapter can still be evaluated on the text it was trained with.
   `REFLECTION_PROMPT` tells the model so, and routes a wrong-routing observation to
   `alert_admin` instead.
 - `test_le_prompt_du_routeur_correspond_a_son_dataset` compares `prompts_fr.ROUTER_SYSTEM`
-  byte for byte with the system message of the first line of `train.jsonl`. It skips when
-  the dataset is absent (a fresh clone), and fails the moment the two diverge. It compares
+  byte for byte with the frozen prompt of the **served** version —
+  `RouterData/router_system_vN.txt`, N read from `ROUTER_MODEL_LOCAL`. Not with
+  `train.jsonl`: that file holds the next version as soon as its dataset is built, long
+  before it ships. The test skips when the artefact is absent (a fresh clone), and compares
   the **French** constant regardless of `JARVIS_LANG`, since the dataset is French.
 
 ---
@@ -72,27 +76,40 @@ v1 through v3 so that a comparison means something. Every improvement came from 
 | **v1** | 443 | labels merged from 5 heterogeneous routers | failed — dataset was 97-100 % `null` on every extraction field and 87 % `memory`; the model collapsed onto the majority class |
 | **v2** | 698 | relabelled by the 35 B then arbitrated by hand; `memory` brought down 87 % → 44.8 %; every field ≥ 3.7 % | 88 % on its validation; no majority collapse, no length confound (84 % beyond 130 characters) |
 | **v3** | 730 | topic coverage: +12 internal-state examples (CVE, vitals, backups), +12 on valuing an asset considered for purchase, +8 long messages to break the class/length correlation the rebalancing had introduced; `ROUTER_SYSTEM` gained one `{"intents":["web","portfolio"]}` example | in production as `-v3-6bit` |
+| **v4** | in preparation | output gains `web_query`, the search-engine query, on 100 % of `web` examples; input gains `<last_jarvis>` (none in v3's corpus), cut head + tail at 2000 characters; real messages with their antecedent, relabelled by the 35 B and reviewed by hand | — |
 
 v1's real weakness was never the tuning. v2's was not a collapse either — it was **topic
 coverage**: out of 698 examples, zero concerned Jarvis's own technical state and zero
 concerned evaluating an asset before buying it; `self` examples were only greetings and
 `portfolio` only spoke of positions already held.
 
-The v3 fixture score is not recorded anywhere in the repository. If you measured it, this
-table is where it belongs.
+v3's weakness is the **antecedent**. The web search used to receive the raw message, so an
+elliptic follow-up (“and second-hand, how much are they?”) reached the search engine without
+its subject and brought back another domain entirely. v3 cannot fix that: it never saw
+`<last_jarvis>` in training, and its corpus has no `web` example carrying a query.
 
-Hyperparameters, constant across all three: `fine_tune_type: lora`, `num_layers: 8`,
+v3 on the fixtures (16/12/2026, `-v3-6bit`): 32/37 without context on intents and fields,
+28/37 once `web_query` is checked (it cannot emit one); 4/14 on the contextual fixtures, all
+of its intents there being right but none of its queries present.
+
+Hyperparameters, constant from v1 to v3: `fine_tune_type: lora`, `num_layers: 8`,
 `batch_size: 4`, `iters: 550`, `learning_rate: 2e-4`, `optimizer: adamw`,
-`max_seq_length: 2048`, rank 8, scale 20.0, dropout 0.05, `seed: 0`. Training always runs on
+`max_seq_length: 2048`, rank 8, scale 20.0, dropout 0.05, `seed: 0`. v4 keeps them, except
+`max_seq_length: 2560` (prompt + 2000-character `<last_jarvis>` would be cut at 2048) and
+`iters` scaled to keep v3's ~3.35 epochs on a larger corpus. Training always runs on
 the **bf16** base; the deployment quantisation is decided afterwards, by measurement — the
 memory of that decision is that 8-bit went to production and bf16 bought nothing.
 
 ## Evaluating
 
-**`fixtures_validation.jsonl` is the gate — 37 hand-written cases, verified absent from
-train/valid.** The real corpus barely contains `calendar`, `weather`, `gmail` or `briefing`
+**The fixtures are the gate.** `fixtures_validation.jsonl`: 37 hand-written cases without
+context — the real corpus barely contains `calendar`, `weather`, `gmail` or `briefing`
 (2.0 %, 1.2 %, 0.1 %, 0.4 % of 856 messages), so a validation split drawn from it never
-exercises those families at all.
+exercises those families at all. `fixtures_contexte.jsonl` (generated by
+`fixtures_contexte.py`): cases with `<last_jarvis>`, on contexts absent from training,
+including two over 2000 characters whose subject sits only in the head or only in the tail.
+`web_query` is checked by required and forbidden terms, case- and accent-insensitive.
+`build_dataset_v4.py` removes any (message, context) pair present in the fixtures.
 
 **Never compare two versions on `valid.jsonl`.** It is a 10 % draw from the training pool,
 so it changes between versions and the comparison means nothing.
@@ -100,54 +117,67 @@ so it changes between versions and the comparison means nothing.
 ```bash
 cd /opt/jarvis/RouterData
 
-# One model, against the current prompt from `prompts`
-../venv/bin/python check_fixtures.py /opt/jarvis/models/hub/Qwen2.5-1.5B-router-v3-6bit
-
-# Two models, each judged with the prompt it was trained on
-../venv/bin/python compare_v2_v3.py <model_v2> <model_v3> --prompt-v2 router_system_v2.txt
+# Each version judged with its own prompt and its own <last_jarvis> size
+../venv/bin/python evaluer_routeur.py v3 /opt/jarvis/models/hub/Qwen2.5-1.5B-router-v3-6bit --version v3
+../venv/bin/python evaluer_routeur.py v4 <bf16 base> --adapter adapters/qwen25-1.5b-router-v4 \
+    --version v4 --contre eval_v3.json     # lists the cases fixed and the cases broken
 ```
 
 ## Retraining
 
-The order matters: the prompt goes into the dataset, so the dataset is rebuilt *after* any
-prompt change and never before.
+The next version's prompt lives in `RouterData/router_system_vN.txt` and reaches
+`prompts_fr.py` only at deployment: putting it there earlier would serve it to the outgoing
+adapter at the next restart, out of distribution.
 
-1. **Freeze the current prompt** as an artefact, the way `router_system_v2.txt` was kept —
-   otherwise the outgoing adapter can no longer be evaluated fairly.
-2. **Rebuild the dataset.** `build_dataset_v2.py` re-imports `ROUTER_SYSTEM` / `ROUTER_USER`
-   from `prompts`, so the new text lands on every line. It writes `train.jsonl` and
-   `valid.jsonl` (90/10).
-3. **Train** with a new `lora_config_v4.yaml` — change one axis, and say in the header which
-   one and why. Keep the hyperparameters unless the hyperparameters *are* the axis.
-4. **Measure on the fixtures**, not on `valid.jsonl`.
-5. **Merge and quantise**, then measure again: the deployment quantisation is a separate
-   decision from the training.
-6. **Point `ROUTER_MODEL`** at the new path and restart.
-7. **Re-run the test suite.** `test_le_prompt_du_routeur_correspond_a_son_dataset` turns
-   green again once the dataset carries the prompt being served.
+The v4 pipeline, in order:
+
+1. `extraire_contextes.py` — real messages that had a previous turn, with Jarvis's reply
+   recovered **in full** from `logs/prompts.log*` (samples logged before v4 kept only 600
+   characters) → `contextes_reels.jsonl`. Integration-test messages are dropped.
+2. `relabel_v4.py` — labels them with the 35 B **through the running service**
+   (`/v1/raw`, priority `bg`, thinking budget 300): no second 23 GB copy, no downtime.
+   Resumable. → `contextes_teacher.jsonl`.
+3. `revue_v4.py` → `revue_v4.txt`: every `web` label and every disagreement with the
+   production router, to be reviewed by hand; decisions go to `corrections_contexte.tsv`.
+4. `build_dataset_v4.py` — v3 corpus (with `web_queries_v3.tsv`, hand-written; `web`
+   examples whose antecedent was never logged are dropped) + reviewed contexts +
+   `exemples_contextuels.py`. Refuses to write if a single `web` example lacks a query.
+5. `entrainer_v4.py --essai 20` to measure the memory peak, then `entrainer_v4.py`. It caps
+   MLX memory in-process (an uncapped run has already rebooted the machine) and scales
+   `iters` to v3's epoch count.
+6. `evaluer_routeur.py` on the fixtures, against `eval_v3.json`.
+7. Merge, quantise, measure again — see the header of `lora_config_v4.yaml`.
+8. **In one restart**: `ROUTER_SYSTEM` ← `router_system_v4.txt`, `ROUTER_MODEL_LOCAL` → the
+   v4 model, `ROUTER_LAST_JARVIS_CHARS=2000`. The guard test then checks v4's frozen prompt.
 
 ## Files in `RouterData/`
 
 | File | Role |
 |---|---|
-| `routing_samples.jsonl` | raw collector output — every routing decision logged in production |
-| `relabel_with_teacher.py` · `routing_samples_teacher.jsonl` | relabelling by the 35 B |
-| `curate_router_dataset.py` · `routing_samples_curated.jsonl` | curation and class rebalancing |
-| `desaccords_a_arbitrer.jsonl` · `appliquer_arbitrage.py` · `routing_samples_arbitre.jsonl` | teacher/collector disagreements, arbitrated by hand then applied |
-| `exemples_simules.py` · `exemples_simules.jsonl` | hand-written examples for the families the real corpus lacks |
-| `build_dataset_v2.py` | assembles `train.jsonl` + `valid.jsonl`, embedding the prompts |
-| `lora_config_v{2,3}.yaml` | training configs; the header states the one axis that changed |
-| `router_system_v2.txt` | v2's frozen prompt, so v2 stays evaluable |
-| `check_fixtures.py` · `compare_v2_v3.py` · `fixtures_validation.jsonl` | evaluation |
-| `check_frontiere.py` | boundary cases between neighbouring intents |
-| `router_lora_adapterv1.py` | `routing_to_label()` — the routing dict → training label mapping |
-| `adapters/qwen25-1.5b-router-v{1,2,3}/` | the LoRA adapters themselves |
+| `routing_samples.jsonl` | raw collector output — every routing decision logged in production, with `last_jarvis` up to 8000 characters since v4 |
+| `routing_samples_arbitre.jsonl` | v2/v3 real corpus: relabelled by the 35 B, disagreements arbitrated by hand |
+| `exemples_simules.py` · `.jsonl` | hand-written examples for the families the real corpus lacks |
+| `web_queries_v3.tsv` | hand-written `web_query` for every `web` example of the v3 corpus, or `EXCLURE` |
+| `extraire_contextes.py` → `contextes_reels.jsonl` | real messages with their full antecedent |
+| `relabel_v4.py` → `contextes_teacher.jsonl` | 35 B labels for them |
+| `revue_v4.py` → `revue_v4.txt`, `corrections_contexte.tsv` | hand review of those labels |
+| `exemples_contextuels.py` · `.jsonl` | hand-written examples with `<last_jarvis>` |
+| `schema_v4.py` | single source for normalisation, target serialisation and the user turn |
+| `build_dataset_v4.py` | assembles `train.jsonl` + `valid.jsonl` |
+| `lora_config_v{3,4}.yaml` · `entrainer_v4.py` | training configs (the header states what changed) and the memory-capped launcher |
+| `router_system_v{3,4}.txt` | each version's frozen prompt |
+| `evaluer_routeur.py` · `fixtures_validation.jsonl` · `fixtures_contexte.py` | evaluation |
+| `check_frontiere.py` | boundary cases between `rag` and `memory` |
+| `adapters/qwen25-1.5b-router-v3/` | the LoRA adapter in production |
 
 ## Where it sits in the request path
 
 Tier 0 (`embed_router.py`, cosine similarity against pre-embedded examples) answers first
-and settles most requests with no LLM at all. This router is **Tier 1**: it only sees what
-Tier 0 declined — a score below 0.74, or an ambiguity margin under 0.06. See
+and settles most requests with no LLM at all. This router is **Tier 1**: it sees what
+Tier 0 declined — a score below 0.74, or an ambiguity margin under 0.06 — and every **`web`
+decision Tier 0 takes on a message that has a previous turn**. Tier 0 reads the message
+alone, so it cannot name in a `web_query` what an elliptic follow-up refers to; its other
+decisions stand, follow-ups included. A deferred decision is not logged as a Tier 0 sample. See
 **[ARCHITECTURE.md](ARCHITECTURE.md)** for the four tiers and the router's output fields.
 
 A router failure (timeout, parse error) sets every `use_*` flag to `False`: no context is

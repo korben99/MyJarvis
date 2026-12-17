@@ -268,7 +268,8 @@ def embed_route(message: str, google_available: bool = True,
     """Fast-path de routage par embeddings, avec journalisation de la décision.
 
     `last_jarvis` n'entre PAS dans la décision — le fast-path tranche sur la seule
-    similarité du message. Il n'est là que pour être journalisé : c'est l'antécédent
+    similarité du message. Sa présence fait seulement déférer un `web` au routeur LLM
+    (voir plus bas), et il est journalisé : c'est l'antécédent
     des messages elliptiques, et sans lui dans les échantillons le professeur du
     prochain ré-étiquetage travaillera en aveugle comme le mien l'a fait.
 
@@ -280,6 +281,12 @@ def embed_route(message: str, google_available: bool = True,
     déféré au LLM — soit les messages les plus ambigus — et pas le trafic réel.
     """
     result = _embed_route(message, google_available)
+    # Un `web` après un tour précédent part au routeur LLM : lui seul voit l'antécédent,
+    # donc lui seul peut nommer dans web_query ce qu'un message elliptique désigne. Écarté
+    # avant la journalisation, sinon le corpus garderait une décision qui n'a pas servi.
+    if result is not None and result.use_web and last_jarvis:
+        logger.debug("Embed router: web après un tour précédent — déféré au routeur LLM")
+        return None
     if result is not None:
         try:
             _log_routing_sample(message, result, "embed-router", source="embed",

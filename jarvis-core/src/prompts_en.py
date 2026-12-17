@@ -1224,8 +1224,7 @@ Projects and tasks closed recently:
 
 Identify the semantic duplicates (the same precise fact under two different keys), \
 the entries contradicted by a more recent key in the Redis profile, \
-those made obsolete by a closed project, \
-and the actions under way that no project backs.
+and those made obsolete by a closed project.
 
 KEYS MADE OBSOLETE BY A CLOSED PROJECT:
   A key describing the progress, the waiting or the deadline of a piece of work listed
@@ -1235,16 +1234,6 @@ KEYS MADE OBSOLETE BY A CLOSED PROJECT:
   the person, even one touching the same subject.
   Absence from both lists proves NOTHING: most matters under way were never recorded as
   projects. Only an explicit closure permits a deletion.
-
-ACTIONS UNDER WAY WITH NO PROJECT:
-  A key describing an action begun or an intention to see something through — a sale
-  started, an administrative procedure, a search under way — with no matching entry in
-  either list opens a project in 'projets_a_creer' — the name as key, one sentence of
-  context as value, the one that will later allow the same subject to be recognised. The
-  profile key itself IS KEPT.
-  A durable fact (health, taste, stable situation, opinion) is not an action: create nothing.
-  Name of 2 to 4 lowercase words separated by SPACES — never a hyphen or an underscore, no
-  prefix. At most 2 per run.
 
 MANDATORY RULE for duplicates:
   step 1 — consolidate the value onto the key to keep, in 'updates'
@@ -1279,9 +1268,8 @@ CAUTION — stable profile vs Redis profile:
 Absolute limit: at most 2 deletions per run. In doubt → delete nothing.
 
 Strict JSON format:
-{{"updates": {{"key_to_keep": "consolidated_value"}}, "keys_to_delete": ["duplicate_key"], \
-"projets_a_creer": {{"short name": "one sentence of context"}}}}
-or {{"updates": {{}}, "keys_to_delete": [], "projets_a_creer": {{}}}} if the profile is clean."""
+{{"updates": {{"key_to_keep": "consolidated_value"}}, "keys_to_delete": ["duplicate_key"]}}
+or {{"updates": {{}}, "keys_to_delete": []}} if the profile is clean."""
 
 
 # ══════════════════════════════════════════════════════════════════════════

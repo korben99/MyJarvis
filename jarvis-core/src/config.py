@@ -65,6 +65,11 @@ ROUTER_MODEL = os.getenv(
     "ROUTER_MODEL", "gpt-4.1-nano"
 )  # empty string intentionally disables LLM router
 ROUTER_TIMEOUT = float(os.getenv("ROUTER_TIMEOUT") or "6")
+# Taille de <last_jarvis> vue par le routeur (début + fin, voir llm/router.py). Elle fait
+# partie de la distribution d'entraînement du LoRA : la changer sans réentraîner place le
+# routeur hors de ce qu'il a appris. Le v3 n'a vu aucun <last_jarvis> ; le v4 est entraîné
+# à 2000 (RouterData/build_dataset_v4.py lit cette valeur).
+ROUTER_LAST_JARVIS_CHARS = int(os.getenv("ROUTER_LAST_JARVIS_CHARS") or "600")
 
 # ── Tier 2 — Primary model (standard chat, trading, briefing, self-reflection) ──
 # Now:    GPT-4o-mini              → set nothing, uses OPENAI credentials
@@ -874,6 +879,12 @@ DONE_PROJECT_TTL_DAYS = int(os.getenv("DONE_PROJECT_TTL_DAYS", "180"))
 # vers l'utilisateur (flag_project_stall) ne passe pas quand aucun canal n'est disponible.
 # Sans ce plafond, un in_progress oublié encombre le contexte indéfiniment.
 STALE_PROJECT_DAYS = int(os.getenv("STALE_PROJECT_DAYS", "60"))
+
+# Une tâche datée sans nouvelle depuis son échéance est close après ce délai. Elle a eu sa
+# relance le jour J (flag_project_stall) : un silence qui suit dit qu'elle est faite ou
+# abandonnée, et une échéance dépassée reste sinon signalée « en retard » à chaque tour
+# jusqu'aux STALE_PROJECT_DAYS.
+OVERDUE_TASK_CLOSE_DAYS = int(os.getenv("OVERDUE_TASK_CLOSE_DAYS", "14"))
 
 # Nombre maximum d'entrées conservées dans le journal de croissance (growth_log) de jarvis-self.json.
 # Chaque entrée représente un résumé quotidien par utilisateur (1 entrée/utilisateur/jour).

@@ -33,6 +33,7 @@ from datetime import datetime, timezone
 import httpx
 from config import (
     MAX_TOKENS_SHORT,
+    ROUTER_LAST_JARVIS_CHARS,
     ROUTER_API_KEY,
     ROUTER_API_URL,
     ROUTER_DATA_DIR,
@@ -66,6 +67,7 @@ class RouterResult:
     calendar_days: int
     weather_location: str = field(default="")
     rag_query: str = field(default="")
+    web_query: str = field(default="")
     use_small_talk: bool = field(
         default=False
     )  # skip profile/memory injection entirely
@@ -84,6 +86,26 @@ _ALLOWED_INTENTS = {
     "portfolio",
     "self",
 }
+
+# Plafond de `last_jarvis` dans un échantillon journalisé, bien au-delà de ce que voit le
+# routeur : la troncature d'entraînement se refait à partir du texte complet, et une
+# version déjà tronquée ne permettrait plus d'en essayer une plus large.
+_LAST_JARVIS_LOG_CHARS = 8000
+
+
+def tronquer_last_jarvis(texte: str, plafond: int = ROUTER_LAST_JARVIS_CHARS) -> str:
+    """Début et fin d'une réponse de Jarvis, dans la limite de `plafond` caractères.
+
+    L'antécédent d'un message elliptique est aux deux bouts : le sujet est posé dans
+    les premières phrases, la question à laquelle l'utilisateur répond (« Tu veux que
+    je regarde les annonces ? », une question de quiz) arrive en dernier. Une coupe
+    par le début seul perd la seconde.
+    """
+    if len(texte) <= plafond:
+        return texte
+    fin = plafond * 2 // 5
+    return texte[: plafond - fin].rstrip() + " […] " + texte[-fin:].lstrip()
+
 
 # ── Training data collector ───────────────────────────────────────────────
 
@@ -150,6 +172,7 @@ def _log_routing_sample(
             "calendar_days": result.calendar_days if _in("calendar") else None,
             "weather_location": result.weather_location or None if _in("weather") else None,
             "rag_query": result.rag_query or None if _in("rag") else None,
+            "web_query": result.web_query or None if _in("web") else None,
             # Absent des échantillons jusqu'ici, alors que ROUTER_SYSTEM
             # impose la clé et que RouterResult la porte. router_lora_adapterv1.py
             # la lisait donc via .get() → None sur 100 % des exemples : le LoRA v1 a
@@ -160,7 +183,7 @@ def _log_routing_sample(
         },
         "model": model,
         "source": source,
-        "last_jarvis": last_jarvis,
+        "last_jarvis": last_jarvis[:_LAST_JARVIS_LOG_CHARS] if last_jarvis else last_jarvis,
         # Décision à part entière du fast-path (aucun intent levé), invisible dans
         # `intents` qui ne liste que les use_* — sans ce champ le petit talk serait
         # indistinguable d'un routage vide.
@@ -203,11 +226,11 @@ async def llm_route(message: str, google_available: bool = True, last_jarvis: st
     # courant. Le plafond reste nécessaire : le corpus contient un message de 81 513
     # caractères (document collé) qui saturerait le contexte du routeur.
     routing_message = message[:1000]
-    # 600 et non 300 : c'est <last_jarvis> qui porte l'antécédent des messages
-    # elliptiques (« confirme », « la couronne », « oui je pense aussi »), et 300
-    # caractères tronquaient souvent la réponse avant le sujet dont elle parlait.
+    # C'est <last_jarvis> qui porte l'antécédent des messages elliptiques (« confirme »,
+    # « la couronne », « oui je pense aussi »).
     last_jarvis_block = (
-        f"<last_jarvis>{last_jarvis[:600]}</last_jarvis>\n" if last_jarvis else ""
+        f"<last_jarvis>{tronquer_last_jarvis(last_jarvis)}</last_jarvis>\n"
+        if last_jarvis else ""
     )
     # La date est indispensable à calendar_days : sans elle, « vendredi » ou « la
     # semaine prochaine » ne sont pas calculables — ce n'était pas une faiblesse du
@@ -283,6 +306,9 @@ async def llm_route(message: str, google_available: bool = True, last_jarvis: st
 
         weather_location: str = (parsed.get("weather_location") or "") if "weather" in intents else ""
         rag_query: str = (parsed.get("rag_query") or "") if "rag" in intents else ""
+        web_query: str = (parsed.get("web_query") or "") if "web" in intents else ""
+        if not isinstance(web_query, str):
+            web_query = ""
         project_name: str = parsed.get("project_name") or ""
         use_reasoning: bool = bool(parsed.get("use_reasoning", False))
     except Exception as exc:
@@ -324,6 +350,7 @@ async def llm_route(message: str, google_available: bool = True, last_jarvis: st
         calendar_days=calendar_days,
         weather_location=weather_location,
         rag_query=rag_query,
+        web_query=web_query.strip(),
         project_name=project_name,
     )
 

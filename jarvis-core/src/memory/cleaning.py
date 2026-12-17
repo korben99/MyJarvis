@@ -280,7 +280,6 @@ def curative_profile_cleanup(user_code: str, stable_profile: dict | None = None)
         # indéfiniment. Ce sont les projets clos qui la datent — les actifs servent à
         # reconnaître l'inverse, un chantier qui court toujours.
         from .projects import (
-            apply_project_updates,
             get_user_projects,
             projets_actifs,
             projets_clos,
@@ -367,28 +366,13 @@ def curative_profile_cleanup(user_code: str, stable_profile: dict | None = None)
                 "[%s] curative_profile_cleanup: deleted %s", user_code, keys_to_delete
             )
 
-        # Ouverture des actions en cours restées hors des projets. Cette passe est le seul
-        # point qui voit à la fois le profil et les deux listes, donc leur différence :
-        # l'analyzer ne voit que la conversation, et un chantier qui s'installe comme
-        # contexte sans jamais être annoncé ne lui parvient pas. `apply_project_updates`
-        # fait arbitrer un nom proche d'un projet existant plutôt que de créer un doublon.
-        a_creer = parsed.get("projets_a_creer") if isinstance(parsed, dict) else None
-        if not isinstance(a_creer, dict):
-            a_creer = {}
-        evenements = [
-            {"name": nom.strip(), "action": "create", "summary": (resume or "").strip()}
-            for nom, resume in list((a_creer or {}).items())[:2]
-            if isinstance(nom, str) and nom.strip()
-        ]
-        if evenements:
-            apply_project_updates(user_code, evenements)
-            logger.info(
-                "[%s] curative_profile_cleanup: projets ouverts %s",
-                user_code,
-                [e["name"] for e in evenements],
-            )
-
-        if not keys_to_delete and not updates and not evenements:
+        # Cette passe n'ouvre aucun projet. Une clé de profil a été admise comme fait
+        # durable : la convertir en projet transforme un état (santé, situation d'un
+        # proche, envie) en tâche qu'aucune conversation ne clôturera, et chaque nuit qui
+        # la reproposerait rafraîchirait `last_update`, ce qui tient le projet à l'abri de
+        # la clôture des dormants. Seul l'analyzer, qui voit l'engagement dans l'échange,
+        # crée des projets.
+        if not keys_to_delete and not updates:
             logger.info("[%s] curative_profile_cleanup: profile is clean", user_code)
 
     except Exception as exc:

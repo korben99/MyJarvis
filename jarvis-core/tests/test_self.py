@@ -264,29 +264,39 @@ class TestListeBlancheRefinePrompt:
             assert n not in prompts.REFINABLE_PROMPTS
 
     def test_le_prompt_du_routeur_correspond_a_son_dataset(self):
-        """La garde qui manquait, et qui attrape une édition faite de bonne foi : le dataset
-        porte le prompt système sur chaque ligne. Dès qu'ils divergent, le modèle servi n'est
-        plus celui qui a été entraîné, et rien ne le signale à l'exécution.
+        """La garde qui manquait, et qui attrape une édition faite de bonne foi : dès que le
+        prompt servi diverge de celui de l'entraînement, le modèle servi n'est plus celui qui
+        a été entraîné, et rien ne le signale à l'exécution.
+
+        La référence est le prompt FIGÉ de la version servie (RouterData/router_system_vN.txt,
+        N lu dans ROUTER_MODEL_LOCAL), pas train.jsonl : celui-ci porte la version en
+        préparation dès que le jeu suivant est construit, bien avant son déploiement.
         """
-        import json
+        import os
         import pathlib
+        import re
 
         # Le jeu FRANÇAIS, et non `prompts` : le dataset est en français, donc c'est lui qui
         # doit rester en phase quelle que soit JARVIS_LANG. Une instance anglaise sert un
         # prompt sur lequel ce LoRA n'a jamais été entraîné — état connu, pas une dérive.
         import prompts_fr
 
-        dataset = pathlib.Path("/opt/jarvis/RouterData/train.jsonl")
-        if not dataset.exists():  # pragma: no cover - artefacts d'entraînement hors dépôt
-            pytest.skip("train.jsonl absent — dataset d'entraînement non versionné")
+        modele = os.getenv("ROUTER_MODEL_LOCAL", "")
+        env = pathlib.Path("/opt/jarvis/.env")
+        if not modele and env.exists():
+            modele = next((l.split("=", 1)[1].strip() for l in env.read_text().splitlines()
+                           if l.startswith("ROUTER_MODEL_LOCAL=")), "")
+        version = re.search(r"router-(v\d+)", modele)
+        if not version:
+            pytest.skip("ROUTER_MODEL_LOCAL ne désigne pas un routeur LoRA versionné")
+        fige = pathlib.Path(f"/opt/jarvis/RouterData/router_system_{version.group(1)}.txt")
+        if not fige.exists():  # pragma: no cover - artefacts d'entraînement hors dépôt
+            pytest.skip(f"{fige.name} absent — artefacts d'entraînement non versionnés")
 
-        with dataset.open(encoding="utf-8") as f:
-            premier = json.loads(f.readline())
-        systeme = premier["messages"][0]
-        assert systeme["role"] == "system"
-        assert systeme["content"] == prompts_fr.ROUTER_SYSTEM, (
-            "ROUTER_SYSTEM a divergé de train.jsonl : le LoRA servi a été entraîné sur "
-            "l'autre texte. Régénère le dataset et réentraîne, ou rétablis le prompt."
+        assert fige.read_text(encoding="utf-8") == prompts_fr.ROUTER_SYSTEM, (
+            f"ROUTER_SYSTEM a divergé de {fige.name} : le LoRA servi "
+            f"({version.group(1)}) a été entraîné sur l'autre texte. Rétablis le prompt, "
+            "ou déploie la version entraînée sur celui-ci."
         )
 
 

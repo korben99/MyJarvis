@@ -32,3 +32,41 @@ class TestConsigneEnfant:
         assert prompt.index("<profil_utilisateur>") < prompt.index(
             get_prompt("CHILD_GUIDANCE")
         )
+
+
+class TestEmbedRouteDefereWeb:
+    """Après un tour précédent, un `web` du fast-path part au routeur LLM — seul à voir
+    l'antécédent qu'une web_query doit nommer. Les autres décisions restent au fast-path,
+    et une décision écartée n'est pas journalisée."""
+
+    @staticmethod
+    def _resultat(web: bool):
+        from llm.router import RouterResult
+        return RouterResult(
+            use_memory=not web, use_rag=False, use_web=web, use_weather=False,
+            use_gmail=False, use_calendar=False, use_briefing=False, use_self=False,
+            use_portfolio=False, gmail_query="", calendar_days=7,
+        )
+
+    def _router(self, monkeypatch, web: bool):
+        from llm import embed_router
+        journal = []
+        monkeypatch.setattr(embed_router, "_embed_route", lambda m, g=True: self._resultat(web))
+        monkeypatch.setattr(embed_router, "_log_routing_sample",
+                            lambda *a, **k: journal.append(a))
+        return embed_router.embed_route, journal
+
+    def test_web_apres_un_tour_est_defere_sans_trace(self, monkeypatch):
+        route, journal = self._router(monkeypatch, web=True)
+        assert route("et en occasion ?", last_jarvis="réponse précédente") is None
+        assert journal == []
+
+    def test_web_en_ouverture_reste_au_fast_path(self, monkeypatch):
+        route, journal = self._router(monkeypatch, web=True)
+        assert route("cours du bitcoin", last_jarvis=None).use_web
+        assert len(journal) == 1
+
+    def test_autre_intent_apres_un_tour_reste_au_fast_path(self, monkeypatch):
+        route, journal = self._router(monkeypatch, web=False)
+        assert route("merci", last_jarvis="réponse précédente").use_memory
+        assert len(journal) == 1

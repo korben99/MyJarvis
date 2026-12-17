@@ -130,7 +130,7 @@ def _get_credentials(user_code: str) -> Credentials:
                 creds.refresh(Request())
                 logger.info("Google access token refreshed for %s", user_code)
             except (GoogleAuthError, TransportError) as exc:
-                logger.error(
+                logger.warning(
                     "Google credential refresh failed for %s: %s",
                     user_code,
                     type(exc).__name__,

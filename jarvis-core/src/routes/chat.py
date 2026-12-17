@@ -1228,7 +1228,7 @@ async def _chat(req: ChatRequest):
     try:
         _tail = REDIS_CLIENT.lrange(f"chat:{user_code}:{req.session_id}", -4, -1)
         _last_jarvis_for_router = next(
-            (json.loads(m).get("content", "")[:600]
+            (json.loads(m).get("content", "")
              for m in reversed(_tail)
              if json.loads(m).get("role") == "assistant"),
             None,
@@ -1236,6 +1236,7 @@ async def _chat(req: ChatRequest):
     except Exception:
         pass
 
+    # Avec un tour précédent, embed_route défère ses `web` au routeur LLM (voir là-bas).
     _embed_result = embed_route(_history_user_msg, google_available=_google_available,
                                 last_jarvis=_last_jarvis_for_router)
 
@@ -1356,6 +1357,7 @@ async def _chat(req: ChatRequest):
         _llm_cal_days = llm_result.calendar_days
         _llm_weather_location = llm_result.weather_location
         _llm_rag_query = llm_result.rag_query
+        _llm_web_query = llm_result.web_query
     else:
         use_memory = use_rag = use_web_auto = use_gmail = use_calendar = False
         use_briefing = use_self = use_portfolio = use_weather_auto = False
@@ -1363,6 +1365,7 @@ async def _chat(req: ChatRequest):
         _llm_cal_days = None
         _llm_weather_location = ""
         _llm_rag_query = ""
+        _llm_web_query = ""
 
     # ── Inline document injection — freeze intents ─────────────────────────
     # _has_injected_doc / _history_user_msg already computed before STEP 2 so
@@ -1466,7 +1469,8 @@ async def _chat(req: ChatRequest):
         async_search_memory(user_code, _history_user_msg, 5) if use_memory else _empty(),
         search_weather(_weather_query)
         if use_weather_auto
-        else search_web(req.message, original_message=req.message)
+        else search_web(_llm_web_query or req.message,
+                        original_message=_llm_web_query or req.message)
         if (req.use_web or use_web_auto)
         else _empty(),
         _timed_thread(fetch_gmail_messages, gmail_query, 10, user_code)

@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 from config import (
     DONE_PROJECT_TTL_DAYS,
     MAX_TOKENS_TINY,
+    OVERDUE_TASK_CLOSE_DAYS,
     PRIMARY_API_KEY,
     PRIMARY_API_URL,
     PRIMARY_MODEL,
@@ -132,8 +133,27 @@ def update_user_projects(user_code: str, projects: list):
     redis_set_json(f"user:{user_code}:projects", result)
 
 
+def _echeance_echue_sans_nouvelle(p: dict, today: str) -> bool:
+    """Échéance passée de plus de OVERDUE_TASK_CLOSE_DAYS, sans mise à jour depuis.
+
+    Comparaison sur les dates seules (AAAA-MM-JJ) : une nouvelle donnée le jour même de
+    l'échéance compte comme une réponse à la relance.
+    """
+    due = (p.get("due_at") or "")[:10]
+    if not due:
+        return False
+    try:
+        limite = datetime.fromisoformat(due).timestamp() + OVERDUE_TASK_CLOSE_DAYS * 86400
+    except (ValueError, TypeError):
+        return False
+    if limite >= datetime.fromisoformat(today).timestamp():
+        return False
+    return (p.get("last_update") or "")[:10] < due
+
+
 def cloturer_projets_dormants(user_code: str, seuil_jours: int = STALE_PROJECT_DAYS) -> int:
-    """Clôt (status `done`) les projets in_progress sans mise à jour depuis `seuil_jours`.
+    """Clôt (status `done`) les projets in_progress sans mise à jour depuis `seuil_jours`,
+    et les tâches restées sans nouvelle OVERDUE_TASK_CLOSE_DAYS après leur échéance.
 
     `last_update` est laissé tel quel, et non ramené à maintenant : la purge des projets
     clos (DONE_PROJECT_TTL_DAYS) doit compter à partir de la dernière activité réelle, pas
@@ -149,6 +169,19 @@ def cloturer_projets_dormants(user_code: str, seuil_jours: int = STALE_PROJECT_D
     n = 0
     for p in projects:
         if p.get("status") != "in_progress" or not p.get("last_update"):
+            continue
+        if _echeance_echue_sans_nouvelle(p, today):
+            p["status"] = "done"
+            p.setdefault("updates", []).append(
+                {
+                    "date": today,
+                    "summary": (
+                        f"Clôture automatique : aucune nouvelle {OVERDUE_TASK_CLOSE_DAYS} "
+                        f"jours après l'échéance du {p['due_at'][:10]}."
+                    ),
+                }
+            )
+            n += 1
             continue
         try:
             if datetime.fromisoformat(p["last_update"]).timestamp() >= cutoff:
