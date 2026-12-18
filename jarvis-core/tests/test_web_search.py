@@ -40,10 +40,11 @@ import pytest
 #   • l'opt-in `JARVIS_INTEGRATION=1`, parce que le marqueur seul ne skippe rien quand on
 #     lance `pytest jarvis-core/tests/` sans argument.
 #
-# Ce sont par ailleurs des coroutines : sans plugin asyncio, pytest les compte en échec au
-# lieu de les ignorer. Le skip les écarte avant que la question se pose.
+# Ce sont par ailleurs des coroutines : pytest-asyncio, en mode strict, ne les exécute que
+# sous le marqueur `asyncio` — sans lui, pytest les compte en échec.
 pytestmark = [
     pytest.mark.integration,
+    pytest.mark.asyncio,
     pytest.mark.skipif(
         os.getenv("JARVIS_INTEGRATION", "").lower() not in ("1", "yes", "true"),
         reason="pose JARVIS_INTEGRATION=1 — ces tests interrogent le vrai web",
@@ -78,17 +79,37 @@ def show_results(results: list[dict], max_body: int = 200) -> None:
         print(f"      → {r.get('url', '')}")
 
 
+def assert_web_results(results: list[dict]) -> None:
+    assert results, "aucun résultat"
+    for r in results:
+        assert r.get("title") and r.get("url", "").startswith("http"), f"résultat incomplet : {r}"
+
+
+# Sous pytest, le conftest remplace mlx par un MagicMock : tout appel LLM en processus
+# lève, et le juge comme le raffineur retombent sur leur valeur de repli (True, chaîne
+# vide). Les exercer ici ne vérifierait que ce repli. Ils restent lançables en direct par
+# `python test_web_search.py`, hors conftest, avec le vrai modèle routeur.
+_llm_simule = pytest.mark.skip(
+    reason="LLM simulé par le conftest — lancer `python test_web_search.py` en direct"
+)
+
+
 # ══════════════════════════════════════════════════════════════════════════
 #  TEST 1 — Weather
 # ══════════════════════════════════════════════════════════════════════════
 
 async def test_weather():
-    header("TEST 1 — Weather (Open-Meteo routing)")
+    # search_weather directement : c'est le routeur qui oriente vers la météo, et sous
+    # pytest il est simulé — search_web partirait alors en recherche générique.
+    header("TEST 1 — Weather (Open-Meteo)")
     t0 = time.perf_counter()
-    results = await search_web("météo à Paris", original_message="météo à Paris")
+    results = await search_weather("météo à Paris")
     elapsed = time.perf_counter() - t0
     print(f"  ✓ {len(results)} result(s) in {elapsed:.2f}s")
     show_results(results)
+    assert_web_results(results)
+    assert all("open-meteo.com" in r["url"] for r in results), "source autre qu'Open-Meteo"
+    assert "°C" in results[0]["body"], "pas de température dans la météo actuelle"
 
 
 # ══════════════════════════════════════════════════════════════════════════
@@ -102,12 +123,14 @@ async def test_news():
     elapsed = time.perf_counter() - t0
     print(f"  ✓ {len(results)} result(s) in {elapsed:.2f}s")
     show_results(results, max_body=150)
+    assert_web_results(results)
 
 
 # ══════════════════════════════════════════════════════════════════════════
 #  TEST 3 — LLM Judge (relevance assessment)
 # ══════════════════════════════════════════════════════════════════════════
 
+@_llm_simule
 async def test_judge():
     header("TEST 3 — LLM Judge (relevance assessment)")
 
@@ -151,6 +174,7 @@ async def test_judge():
 #  TEST 4 — Query refiner
 # ══════════════════════════════════════════════════════════════════════════
 
+@_llm_simule
 async def test_refiner():
     header("TEST 4 — Query refiner")
 
@@ -168,7 +192,8 @@ async def test_refiner():
     print(f"  Original query : {current_query}")
     print(f"  Refined query  : {refined}")
     print(f"  ✓ Refiner call in {elapsed:.2f}s")
-    print(f"  {'✓ PASS' if refined and refined != current_query else '✗ FAIL (same query returned)'}")
+    ok = any(refined) and current_query not in refined
+    print(f"  {'✓ PASS' if ok else '✗ FAIL (empty or same query returned)'}")
 
 
 # ══════════════════════════════════════════════════════════════════════════
@@ -192,6 +217,7 @@ async def test_deep_pipeline():
 
     print(f"\n  ✓ {len(results)} result(s) returned in {elapsed:.2f}s")
     show_results(results, max_body=300)
+    assert_web_results(results)
 
 
 # ══════════════════════════════════════════════════════════════════════════
@@ -214,6 +240,7 @@ async def test_search_web_general():
 
     print(f"\n  ✓ {len(results)} result(s) in {elapsed:.2f}s")
     show_results(results, max_body=300)
+    assert_web_results(results)
 
 
 # ══════════════════════════════════════════════════════════════════════════

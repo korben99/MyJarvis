@@ -127,7 +127,7 @@
       "version": "3.0.4"
     },
     {
-      "bom-ref": "PyYAML==6.0.4",
+      "bom-ref": "PyYAML==6.0.5",
       "description": "YAML parser and emitter for Python",
       "externalReferences": [
         {
@@ -175,12 +175,12 @@
         }
       ],
       "name": "PyYAML",
-      "purl": "pkg:pypi/pyyaml@6.0.4",
+      "purl": "pkg:pypi/pyyaml@6.0.5",
       "type": "library",
-      "version": "6.0.4"
+      "version": "6.0.5"
     },
     {
-      "bom-ref": "Pygments==2.20.0",
+      "bom-ref": "Pygments==2.21.0",
       "description": "Pygments is a syntax highlighting package written in Python.",
       "externalReferences": [
         {
@@ -218,9 +218,9 @@
         }
       ],
       "name": "Pygments",
-      "purl": "pkg:pypi/pygments@2.20.0",
+      "purl": "pkg:pypi/pygments@2.21.0",
       "type": "library",
-      "version": "2.20.0"
+      "version": "2.21.0"
     },
     {
       "bom-ref": "aiohappyeyeballs==2.7.1",
@@ -371,7 +371,7 @@
       "version": "1.4.0"
     },
     {
-      "bom-ref": "annotated-doc==0.0.5",
+      "bom-ref": "annotated-doc==0.0.7",
       "description": "Document parameters, class attributes, return types, and variables inline, with Annotated.",
       "externalReferences": [
         {
@@ -409,9 +409,9 @@
         }
       ],
       "name": "annotated-doc",
-      "purl": "pkg:pypi/annotated-doc@0.0.5",
+      "purl": "pkg:pypi/annotated-doc@0.0.7",
       "type": "library",
-      "version": "0.0.5"
+      "version": "0.0.7"
     },
     {
       "bom-ref": "annotated-types==0.8.0",
@@ -447,7 +447,7 @@
       "version": "0.8.0"
     },
     {
-      "bom-ref": "anyio==4.14.2",
+      "bom-ref": "anyio==4.16.0",
       "description": "High-level concurrency and networking framework on top of asyncio or Trio",
       "externalReferences": [
         {
@@ -480,9 +480,9 @@
         }
       ],
       "name": "anyio",
-      "purl": "pkg:pypi/anyio@4.14.2",
+      "purl": "pkg:pypi/anyio@4.16.0",
       "type": "library",
-      "version": "4.14.2"
+      "version": "4.16.0"
     },
     {
       "bom-ref": "arrow==1.4.0",
@@ -694,26 +694,31 @@
       "version": "2.1.1"
     },
     {
-      "bom-ref": "chardet==5.2.0",
-      "description": "Universal encoding detector for Python 3",
+      "bom-ref": "chardet==7.7.0",
+      "description": "Universal character encoding detector",
       "externalReferences": [
         {
           "comment": "from packaging metadata Project-URL: Documentation",
           "type": "documentation",
-          "url": "https://chardet.readthedocs.io/"
+          "url": "https://chardet.readthedocs.io"
         },
         {
-          "comment": "from packaging metadata Project-URL: Issue Tracker",
+          "comment": "from packaging metadata Project-URL: Bug Tracker",
           "type": "issue-tracker",
           "url": "https://github.com/chardet/chardet/issues"
         },
         {
-          "comment": "from packaging metadata Project-URL: GitHub Project",
-          "type": "other",
+          "comment": "from packaging metadata Project-URL: Changelog",
+          "type": "release-notes",
+          "url": "https://chardet.readthedocs.io/en/latest/changelog.html"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Repository",
+          "type": "vcs",
           "url": "https://github.com/chardet/chardet"
         },
         {
-          "comment": "from packaging metadata: Home-page",
+          "comment": "from packaging metadata Project-URL: Homepage",
           "type": "website",
           "url": "https://github.com/chardet/chardet"
         }
@@ -722,14 +727,14 @@
         {
           "license": {
             "acknowledgement": "declared",
-            "name": "License :: OSI Approved :: GNU Lesser General Public License v2 or later (LGPLv2+)"
+            "id": "0BSD"
           }
         }
       ],
       "name": "chardet",
-      "purl": "pkg:pypi/chardet@5.2.0",
+      "purl": "pkg:pypi/chardet@7.7.0",
       "type": "library",
-      "version": "5.2.0"
+      "version": "7.7.0"
     },
     {
       "bom-ref": "charset-normalizer==3.5.3",
@@ -770,7 +775,7 @@
       "version": "3.5.3"
     },
     {
-      "bom-ref": "click==8.4.2",
+      "bom-ref": "click==8.5.1",
       "description": "Composable command line interface toolkit",
       "externalReferences": [
         {
@@ -808,12 +813,35 @@
         }
       ],
       "name": "click",
-      "purl": "pkg:pypi/click@8.4.2",
+      "purl": "pkg:pypi/click@8.5.1",
       "type": "library",
-      "version": "8.4.2"
+      "version": "8.5.1"
     },
     {
-      "bom-ref": "cryptography==50.0.2",
+      "bom-ref": "cloudpickle==3.1.3",
+      "description": "Pickler class to extend the standard pickle.Pickler functionality",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata Project-URL: Homepage",
+          "type": "website",
+          "url": "https://github.com/cloudpipe/cloudpickle"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "name": "cloudpickle",
+      "purl": "pkg:pypi/cloudpickle@3.1.3",
+      "type": "library",
+      "version": "3.1.3"
+    },
+    {
+      "bom-ref": "cryptography==51.0.1",
       "description": "cryptography is a package which provides cryptographic recipes and primitives to Python developers.",
       "externalReferences": [
         {
@@ -849,12 +877,12 @@
         }
       ],
       "name": "cryptography",
-      "purl": "pkg:pypi/cryptography@50.0.2",
+      "purl": "pkg:pypi/cryptography@51.0.1",
       "type": "library",
-      "version": "50.0.2"
+      "version": "51.0.1"
     },
     {
-      "bom-ref": "curl_cffi==0.16.0",
+      "bom-ref": "curl_cffi==0.17.1",
       "description": "libcurl ffi bindings for Python, with impersonation support.",
       "externalReferences": [
         {
@@ -872,12 +900,12 @@
         }
       ],
       "name": "curl_cffi",
-      "purl": "pkg:pypi/curl-cffi@0.16.0",
+      "purl": "pkg:pypi/curl-cffi@0.17.1",
       "type": "library",
-      "version": "0.16.0"
+      "version": "0.17.1"
     },
     {
-      "bom-ref": "cyclonedx-bom==7.3.1",
+      "bom-ref": "cyclonedx-bom==9.0.2",
       "description": "CycloneDX Software Bill of Materials (SBOM) generator for Python projects and environments",
       "externalReferences": [
         {
@@ -926,12 +954,12 @@
         }
       ],
       "name": "cyclonedx-bom",
-      "purl": "pkg:pypi/cyclonedx-bom@7.3.1",
+      "purl": "pkg:pypi/cyclonedx-bom@9.0.2",
       "type": "library",
-      "version": "7.3.1"
+      "version": "9.0.2"
     },
     {
-      "bom-ref": "cyclonedx-python-lib==11.12.0",
+      "bom-ref": "cyclonedx-python-lib==11.14.0",
       "description": "Python library for CycloneDX",
       "externalReferences": [
         {
@@ -986,12 +1014,12 @@
           "value": "validation"
         }
       ],
-      "purl": "pkg:pypi/cyclonedx-python-lib@11.12.0",
+      "purl": "pkg:pypi/cyclonedx-python-lib@11.14.0",
       "type": "library",
-      "version": "11.12.0"
+      "version": "11.14.0"
     },
     {
-      "bom-ref": "datasets==4.8.5",
+      "bom-ref": "datasets==5.2.0",
       "description": "HuggingFace community-driven open-source library of datasets",
       "externalReferences": [
         {
@@ -1014,12 +1042,12 @@
         }
       ],
       "name": "datasets",
-      "purl": "pkg:pypi/datasets@4.8.5",
+      "purl": "pkg:pypi/datasets@5.2.0",
       "type": "library",
-      "version": "4.8.5"
+      "version": "5.2.0"
     },
     {
-      "bom-ref": "ddgs==9.14.1",
+      "bom-ref": "ddgs==9.16.1",
       "description": "Dux Distributed Global Search. A metasearch library that aggregates results from diverse web search services.",
       "externalReferences": [
         {
@@ -1052,9 +1080,9 @@
         }
       ],
       "name": "ddgs",
-      "purl": "pkg:pypi/ddgs@9.14.1",
+      "purl": "pkg:pypi/ddgs@9.16.1",
       "type": "library",
-      "version": "9.14.1"
+      "version": "9.16.1"
     },
     {
       "bom-ref": "defusedxml==0.7.1",
@@ -1134,7 +1162,7 @@
       "version": "0.4.1"
     },
     {
-      "bom-ref": "fastapi==0.136.1",
+      "bom-ref": "fastapi==0.168.2",
       "description": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
       "externalReferences": [
         {
@@ -1172,12 +1200,12 @@
         }
       ],
       "name": "fastapi",
-      "purl": "pkg:pypi/fastapi@0.136.1",
+      "purl": "pkg:pypi/fastapi@0.168.2",
       "type": "library",
-      "version": "0.136.1"
+      "version": "0.168.2"
     },
     {
-      "bom-ref": "filelock==4.3.1",
+      "bom-ref": "filelock==4.6.1",
       "description": "A platform independent file lock.",
       "externalReferences": [
         {
@@ -1215,16 +1243,31 @@
         }
       ],
       "name": "filelock",
-      "purl": "pkg:pypi/filelock@4.3.1",
+      "purl": "pkg:pypi/filelock@4.6.1",
       "type": "library",
-      "version": "4.3.1"
+      "version": "4.6.1"
     },
     {
-      "bom-ref": "fqdn==1.5.1",
-      "description": "Validates fully-qualified domain names against RFC 1123, so that they are acceptable to modern bowsers",
+      "bom-ref": "fqdn==1.6.0",
+      "description": "Validates fully-qualified domain names against RFC 1123, so that they are acceptable to modern browsers",
       "externalReferences": [
         {
-          "comment": "from packaging metadata: Home-page",
+          "comment": "from packaging metadata Project-URL: Issues",
+          "type": "issue-tracker",
+          "url": "https://github.com/ypcrts/fqdn/issues"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Changelog",
+          "type": "release-notes",
+          "url": "https://github.com/ypcrts/fqdn/blob/develop/CHANGELOG.md"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Repository",
+          "type": "vcs",
+          "url": "https://github.com/ypcrts/fqdn"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Homepage",
           "type": "website",
           "url": "https://github.com/ypcrts/fqdn"
         }
@@ -1233,17 +1276,17 @@
         {
           "license": {
             "acknowledgement": "declared",
-            "name": "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)"
+            "id": "MPL-2.0"
           }
         }
       ],
       "name": "fqdn",
-      "purl": "pkg:pypi/fqdn@1.5.1",
+      "purl": "pkg:pypi/fqdn@1.6.0",
       "type": "library",
-      "version": "1.5.1"
+      "version": "1.6.0"
     },
     {
-      "bom-ref": "frozendict==2.4.7",
+      "bom-ref": "frozendict==2.5.1",
       "description": "A simple immutable dictionary",
       "externalReferences": [
         {
@@ -1271,9 +1314,9 @@
         }
       ],
       "name": "frozendict",
-      "purl": "pkg:pypi/frozendict@2.4.7",
+      "purl": "pkg:pypi/frozendict@2.5.1",
       "type": "library",
-      "version": "2.4.7"
+      "version": "2.5.1"
     },
     {
       "bom-ref": "frozenlist==1.8.0",
@@ -1334,7 +1377,7 @@
       "version": "1.8.0"
     },
     {
-      "bom-ref": "fsspec==2026.2.0",
+      "bom-ref": "fsspec==2026.9.0",
       "description": "File-system specification",
       "externalReferences": [
         {
@@ -1362,18 +1405,12 @@
         }
       ],
       "name": "fsspec",
-      "properties": [
-        {
-          "name": "cdx:python:package:required-extra",
-          "value": "http"
-        }
-      ],
-      "purl": "pkg:pypi/fsspec@2026.2.0",
+      "purl": "pkg:pypi/fsspec@2026.9.0",
       "type": "library",
-      "version": "2026.2.0"
+      "version": "2026.9.0"
     },
     {
-      "bom-ref": "google-api-core==2.34.0",
+      "bom-ref": "google-api-core==2.46.2",
       "description": "Google API client core library",
       "externalReferences": [
         {
@@ -1401,12 +1438,12 @@
         }
       ],
       "name": "google-api-core",
-      "purl": "pkg:pypi/google-api-core@2.34.0",
+      "purl": "pkg:pypi/google-api-core@2.46.2",
       "type": "library",
-      "version": "2.34.0"
+      "version": "2.46.2"
     },
     {
-      "bom-ref": "google-api-python-client==2.194.0",
+      "bom-ref": "google-api-python-client==2.204.1",
       "description": "Google API Client Library for Python",
       "externalReferences": [
         {
@@ -1424,18 +1461,18 @@
         }
       ],
       "name": "google-api-python-client",
-      "purl": "pkg:pypi/google-api-python-client@2.194.0",
+      "purl": "pkg:pypi/google-api-python-client@2.204.1",
       "type": "library",
-      "version": "2.194.0"
+      "version": "2.204.1"
     },
     {
-      "bom-ref": "google-auth==2.49.2",
+      "bom-ref": "google-auth==2.63.7",
       "description": "Google Authentication Library",
       "externalReferences": [
         {
           "comment": "from packaging metadata: Home-page",
           "type": "website",
-          "url": "https://github.com/googleapis/google-auth-library-python"
+          "url": "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-auth"
         }
       ],
       "licenses": [
@@ -1453,18 +1490,18 @@
           "value": "aiohttp"
         }
       ],
-      "purl": "pkg:pypi/google-auth@2.49.2",
+      "purl": "pkg:pypi/google-auth@2.63.7",
       "type": "library",
-      "version": "2.49.2"
+      "version": "2.63.7"
     },
     {
-      "bom-ref": "google-auth-httplib2==0.3.1",
+      "bom-ref": "google-auth-httplib2==0.4.4",
       "description": "Google Authentication Library: httplib2 transport",
       "externalReferences": [
         {
           "comment": "from packaging metadata: Home-page",
           "type": "website",
-          "url": "https://github.com/googleapis/google-cloud-python/packages/google-auth-httplib2"
+          "url": "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-auth-httplib2"
         }
       ],
       "licenses": [
@@ -1476,12 +1513,12 @@
         }
       ],
       "name": "google-auth-httplib2",
-      "purl": "pkg:pypi/google-auth-httplib2@0.3.1",
+      "purl": "pkg:pypi/google-auth-httplib2@0.4.4",
       "type": "library",
-      "version": "0.3.1"
+      "version": "0.4.4"
     },
     {
-      "bom-ref": "google-auth-oauthlib==1.3.1",
+      "bom-ref": "google-auth-oauthlib==1.6.0",
       "description": "Google Authentication Library",
       "externalReferences": [
         {
@@ -1499,12 +1536,12 @@
         }
       ],
       "name": "google-auth-oauthlib",
-      "purl": "pkg:pypi/google-auth-oauthlib@1.3.1",
+      "purl": "pkg:pypi/google-auth-oauthlib@1.6.0",
       "type": "library",
-      "version": "1.3.1"
+      "version": "1.6.0"
     },
     {
-      "bom-ref": "googleapis-common-protos==1.75.1",
+      "bom-ref": "googleapis-common-protos==1.76.0",
       "description": "Common protobufs used in Google APIs",
       "externalReferences": [
         {
@@ -1517,17 +1554,17 @@
         {
           "license": {
             "acknowledgement": "declared",
-            "name": "License :: OSI Approved :: Apache Software License"
+            "id": "Apache-2.0"
           }
         }
       ],
       "name": "googleapis-common-protos",
-      "purl": "pkg:pypi/googleapis-common-protos@1.75.1",
+      "purl": "pkg:pypi/googleapis-common-protos@1.76.0",
       "type": "library",
-      "version": "1.75.1"
+      "version": "1.76.0"
     },
     {
-      "bom-ref": "grpcio==1.83.0",
+      "bom-ref": "grpcio==1.86.1",
       "description": "HTTP/2-based RPC framework",
       "externalReferences": [
         {
@@ -1560,9 +1597,9 @@
         }
       ],
       "name": "grpcio",
-      "purl": "pkg:pypi/grpcio@1.83.0",
+      "purl": "pkg:pypi/grpcio@1.86.1",
       "type": "library",
-      "version": "1.83.0"
+      "version": "1.86.1"
     },
     {
       "bom-ref": "h11==0.16.0",
@@ -1626,7 +1663,7 @@
       "version": "4.4.1"
     },
     {
-      "bom-ref": "hf-xet==1.6.0",
+      "bom-ref": "hf-xet==1.8.2",
       "description": "Fast transfer of large files with the Hugging Face Hub.",
       "externalReferences": [
         {
@@ -1659,9 +1696,9 @@
         }
       ],
       "name": "hf-xet",
-      "purl": "pkg:pypi/hf-xet@1.6.0",
+      "purl": "pkg:pypi/hf-xet@1.8.2",
       "type": "library",
-      "version": "1.6.0"
+      "version": "1.8.2"
     },
     {
       "bom-ref": "hf_transfer==0.1.9",
@@ -1755,6 +1792,39 @@
       "version": "1.0.9"
     },
     {
+      "bom-ref": "httpcore2==2.18.1",
+      "description": "A minimal low-level HTTP client.",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata Project-URL: Source",
+          "type": "other",
+          "url": "https://github.com/pydantic/httpx2/blob/main/src/httpcore2"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Changelog",
+          "type": "release-notes",
+          "url": "https://github.com/pydantic/httpx2/blob/main/src/httpcore2/CHANGELOG.md"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Homepage",
+          "type": "website",
+          "url": "https://github.com/pydantic/httpx2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "name": "httpcore2",
+      "purl": "pkg:pypi/httpcore2@2.18.1",
+      "type": "library",
+      "version": "2.18.1"
+    },
+    {
       "bom-ref": "httplib2==0.32.1",
       "description": "A comprehensive HTTP client library.",
       "externalReferences": [
@@ -1778,7 +1848,7 @@
       "version": "0.32.1"
     },
     {
-      "bom-ref": "httptools==0.8.0",
+      "bom-ref": "httptools==0.9.0",
       "description": "A collection of framework independent HTTP protocol utils.",
       "externalReferences": [
         {
@@ -1796,12 +1866,12 @@
         }
       ],
       "name": "httptools",
-      "purl": "pkg:pypi/httptools@0.8.0",
+      "purl": "pkg:pypi/httptools@0.9.0",
       "type": "library",
-      "version": "0.8.0"
+      "version": "0.9.0"
     },
     {
-      "bom-ref": "httpx==0.28.1",
+      "bom-ref": "httpx==0.29.0",
       "description": "The next generation HTTP client.",
       "externalReferences": [
         {
@@ -1831,12 +1901,6 @@
             "acknowledgement": "declared",
             "id": "BSD-3-Clause"
           }
-        },
-        {
-          "license": {
-            "acknowledgement": "declared",
-            "name": "License :: OSI Approved :: BSD License"
-          }
         }
       ],
       "name": "httpx",
@@ -1846,12 +1910,45 @@
           "value": "http2"
         }
       ],
-      "purl": "pkg:pypi/httpx@0.28.1",
+      "purl": "pkg:pypi/httpx@0.29.0",
       "type": "library",
-      "version": "0.28.1"
+      "version": "0.29.0"
     },
     {
-      "bom-ref": "huggingface_hub==1.27.0",
+      "bom-ref": "httpx2==2.18.1",
+      "description": "The next generation HTTP client.",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata Project-URL: Source",
+          "type": "other",
+          "url": "https://github.com/pydantic/httpx2"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Changelog",
+          "type": "release-notes",
+          "url": "https://github.com/pydantic/httpx2/blob/main/src/httpx2/CHANGELOG.md"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Homepage",
+          "type": "website",
+          "url": "https://github.com/pydantic/httpx2"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "name": "httpx2",
+      "purl": "pkg:pypi/httpx2@2.18.1",
+      "type": "library",
+      "version": "2.18.1"
+    },
+    {
+      "bom-ref": "huggingface_hub==2.8.0",
       "description": "Client library to download and publish models, datasets and other repos on the huggingface.co hub",
       "externalReferences": [
         {
@@ -1875,9 +1972,9 @@
         }
       ],
       "name": "huggingface_hub",
-      "purl": "pkg:pypi/huggingface-hub@1.27.0",
+      "purl": "pkg:pypi/huggingface-hub@2.8.0",
       "type": "library",
-      "version": "1.27.0"
+      "version": "2.8.0"
     },
     {
       "bom-ref": "hyperframe==6.1.0",
@@ -1918,7 +2015,7 @@
       "version": "6.1.0"
     },
     {
-      "bom-ref": "idna==3.20",
+      "bom-ref": "idna==3.22",
       "description": "Internationalized Domain Names in Applications (IDNA)",
       "externalReferences": [
         {
@@ -1946,12 +2043,12 @@
         }
       ],
       "name": "idna",
-      "purl": "pkg:pypi/idna@3.20",
+      "purl": "pkg:pypi/idna@3.22",
       "type": "library",
-      "version": "3.20"
+      "version": "3.22"
     },
     {
-      "bom-ref": "iniconfig==2.3.0",
+      "bom-ref": "iniconfig==2.3.1",
       "description": "brain-dead simple config-ini parsing",
       "externalReferences": [
         {
@@ -1969,9 +2066,9 @@
         }
       ],
       "name": "iniconfig",
-      "purl": "pkg:pypi/iniconfig@2.3.0",
+      "purl": "pkg:pypi/iniconfig@2.3.1",
       "type": "library",
-      "version": "2.3.0"
+      "version": "2.3.1"
     },
     {
       "bom-ref": "isoduration==20.11.0",
@@ -2012,7 +2109,7 @@
       "version": "20.11.0"
     },
     {
-      "bom-ref": "joblib==1.5.3",
+      "bom-ref": "joblib==1.6.0",
       "description": "Lightweight pipelining with Python functions",
       "externalReferences": [
         {
@@ -2035,12 +2132,12 @@
         }
       ],
       "name": "joblib",
-      "purl": "pkg:pypi/joblib@1.5.3",
+      "purl": "pkg:pypi/joblib@1.6.0",
       "type": "library",
-      "version": "1.5.3"
+      "version": "1.6.0"
     },
     {
-      "bom-ref": "jsonpointer==3.1.1",
+      "bom-ref": "jsonpointer==3.12",
       "description": "Identify specific nodes in a JSON document (RFC 6901) ",
       "externalReferences": [
         {
@@ -2053,14 +2150,14 @@
         {
           "license": {
             "acknowledgement": "declared",
-            "name": "License :: OSI Approved :: BSD License"
+            "id": "BSD-3-Clause"
           }
         }
       ],
       "name": "jsonpointer",
-      "purl": "pkg:pypi/jsonpointer@3.1.1",
+      "purl": "pkg:pypi/jsonpointer@3.12",
       "type": "library",
-      "version": "3.1.1"
+      "version": "3.12"
     },
     {
       "bom-ref": "jsonschema==4.26.0",
@@ -2170,6 +2267,29 @@
       "version": "2025.9.1"
     },
     {
+      "bom-ref": "kernels==0.19.3",
+      "description": "Download compute kernels",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata: Home-page",
+          "type": "website",
+          "url": "https://github.com/huggingface/kernels"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "kernels",
+      "purl": "pkg:pypi/kernels@0.19.3",
+      "type": "library",
+      "version": "0.19.3"
+    },
+    {
       "bom-ref": "lark==1.3.1",
       "description": "a modern parsing library",
       "externalReferences": [
@@ -2221,18 +2341,18 @@
       "version": "30.4.4"
     },
     {
-      "bom-ref": "llguidance==1.8.0",
+      "bom-ref": "llguidance==1.10.1",
       "description": "Bindings for the Low-level Guidance (llguidance) Rust library for use within Guidance",
       "externalReferences": [
         {
           "comment": "from packaging metadata Project-URL: issue_tracker",
           "type": "issue-tracker",
-          "url": "https://github.com/microsoft/llguidance/issues"
+          "url": "https://github.com/guidance-ai/llguidance/issues"
         },
         {
           "comment": "from packaging metadata Project-URL: repository",
           "type": "vcs",
-          "url": "https://github.com/microsoft/llguidance"
+          "url": "https://github.com/guidance-ai/llguidance"
         }
       ],
       "licenses": [
@@ -2244,12 +2364,12 @@
         }
       ],
       "name": "llguidance",
-      "purl": "pkg:pypi/llguidance@1.8.0",
+      "purl": "pkg:pypi/llguidance@1.10.1",
       "type": "library",
-      "version": "1.8.0"
+      "version": "1.10.1"
     },
     {
-      "bom-ref": "lxml==6.1.3",
+      "bom-ref": "lxml==6.2.1",
       "description": "Powerful and Pythonic XML processing library combining libxml2/libxslt with the ElementTree API.",
       "externalReferences": [
         {
@@ -2277,12 +2397,12 @@
         }
       ],
       "name": "lxml",
-      "purl": "pkg:pypi/lxml@6.1.3",
+      "purl": "pkg:pypi/lxml@6.2.1",
       "type": "library",
-      "version": "6.1.3"
+      "version": "6.2.1"
     },
     {
-      "bom-ref": "markdown-it-py==4.2.0",
+      "bom-ref": "markdown-it-py==4.4.0",
       "description": "Python port of markdown-it. Markdown parsing, done right!",
       "externalReferences": [
         {
@@ -2305,9 +2425,9 @@
         }
       ],
       "name": "markdown-it-py",
-      "purl": "pkg:pypi/markdown-it-py@4.2.0",
+      "purl": "pkg:pypi/markdown-it-py@4.4.0",
       "type": "library",
-      "version": "4.2.0"
+      "version": "4.4.0"
     },
     {
       "bom-ref": "mdurl==0.1.2",
@@ -2333,7 +2453,7 @@
       "version": "0.1.2"
     },
     {
-      "bom-ref": "miniaudio==1.71",
+      "bom-ref": "miniaudio==1.73",
       "description": "python bindings for the miniaudio library and its decoders (mp3, flac, ogg vorbis, wav)",
       "externalReferences": [
         {
@@ -2351,12 +2471,12 @@
         }
       ],
       "name": "miniaudio",
-      "purl": "pkg:pypi/miniaudio@1.71",
+      "purl": "pkg:pypi/miniaudio@1.73",
       "type": "library",
-      "version": "1.71"
+      "version": "1.73"
     },
     {
-      "bom-ref": "mlx==0.32.4",
+      "bom-ref": "mlx==0.32.5",
       "description": "A framework for machine learning on Apple silicon.",
       "externalReferences": [
         {
@@ -2388,12 +2508,12 @@
           "value": "cuda13"
         }
       ],
-      "purl": "pkg:pypi/mlx@0.32.4",
+      "purl": "pkg:pypi/mlx@0.32.5",
       "type": "library",
-      "version": "0.32.4"
+      "version": "0.32.5"
     },
     {
-      "bom-ref": "mlx-audio==0.4.8",
+      "bom-ref": "mlx-audio==0.6.12",
       "description": "MLX-Audio is a package for inference of text-to-speech (TTS) and speech-to-speech (STS) models locally on your Mac using MLX",
       "externalReferences": [
         {
@@ -2404,7 +2524,7 @@
         {
           "comment": "from packaging metadata Project-URL: Homepage",
           "type": "website",
-          "url": "https://github.com/Blaizzy/mlx-audio"
+          "url": "https://www.neywalabs.ai"
         }
       ],
       "licenses": [
@@ -2416,16 +2536,26 @@
         }
       ],
       "name": "mlx-audio",
-      "purl": "pkg:pypi/mlx-audio@0.4.8",
+      "purl": "pkg:pypi/mlx-audio@0.6.12",
       "type": "library",
-      "version": "0.4.8"
+      "version": "0.6.12"
     },
     {
-      "bom-ref": "mlx-lm==0.31.3",
+      "bom-ref": "mlx-lm==0.32.2",
       "description": "LLMs with MLX and the Hugging Face Hub",
       "externalReferences": [
         {
-          "comment": "from packaging metadata: Home-page",
+          "comment": "from packaging metadata Project-URL: Issues",
+          "type": "issue-tracker",
+          "url": "https://github.com/ml-explore/mlx-lm/issues"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Repository",
+          "type": "vcs",
+          "url": "https://github.com/ml-explore/mlx-lm"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Homepage",
           "type": "website",
           "url": "https://github.com/ml-explore/mlx-lm"
         }
@@ -2439,12 +2569,12 @@
         }
       ],
       "name": "mlx-lm",
-      "purl": "pkg:pypi/mlx-lm@0.31.3",
+      "purl": "pkg:pypi/mlx-lm@0.32.2",
       "type": "library",
-      "version": "0.31.3"
+      "version": "0.32.2"
     },
     {
-      "bom-ref": "mlx-metal==0.32.4",
+      "bom-ref": "mlx-metal==0.32.5",
       "description": "A framework for machine learning on Apple silicon.",
       "externalReferences": [
         {
@@ -2462,28 +2592,28 @@
         }
       ],
       "name": "mlx-metal",
-      "purl": "pkg:pypi/mlx-metal@0.32.4",
+      "purl": "pkg:pypi/mlx-metal@0.32.5",
       "type": "library",
-      "version": "0.32.4"
+      "version": "0.32.5"
     },
     {
-      "bom-ref": "mlx-vlm==0.6.17",
+      "bom-ref": "mlx-vlm==0.8.5",
       "description": "MLX-VLM is a package for inference and fine-tuning of Vision Language Models (VLMs) and Omni Models (VLMs with audio and video support) on your Mac using MLX.",
       "externalReferences": [
         {
           "comment": "from packaging metadata Project-URL: Issues",
           "type": "issue-tracker",
-          "url": "https://github.com/Blaizzy/mlx-vlm/issues"
+          "url": "https://github.com/Neywa-Labs/mlx-vlm/issues"
         },
         {
           "comment": "from packaging metadata Project-URL: Repository",
           "type": "vcs",
-          "url": "https://github.com/Blaizzy/mlx-vlm"
+          "url": "https://github.com/Neywa-Labs/mlx-vlm"
         },
         {
           "comment": "from packaging metadata Project-URL: Homepage",
           "type": "website",
-          "url": "https://github.com/Blaizzy/mlx-vlm"
+          "url": "https://www.neywalabs.ai"
         }
       ],
       "licenses": [
@@ -2495,9 +2625,9 @@
         }
       ],
       "name": "mlx-vlm",
-      "purl": "pkg:pypi/mlx-vlm@0.6.17",
+      "purl": "pkg:pypi/mlx-vlm@0.8.5",
       "type": "library",
-      "version": "0.6.17"
+      "version": "0.8.5"
     },
     {
       "bom-ref": "mpmath==1.3.0",
@@ -2538,7 +2668,7 @@
       "version": "1.3.0"
     },
     {
-      "bom-ref": "msgspec==0.22.0",
+      "bom-ref": "msgspec==0.23.0",
       "description": "A fast serialization and validation library, with builtin support for JSON, MessagePack, YAML, and TOML.",
       "externalReferences": [
         {
@@ -2566,12 +2696,12 @@
         }
       ],
       "name": "msgspec",
-      "purl": "pkg:pypi/msgspec@0.22.0",
+      "purl": "pkg:pypi/msgspec@0.23.0",
       "type": "library",
-      "version": "0.22.0"
+      "version": "0.23.0"
     },
     {
-      "bom-ref": "multidict==7.2.1",
+      "bom-ref": "multidict==7.3.0",
       "description": "multidict implementation",
       "externalReferences": [
         {
@@ -2624,9 +2754,9 @@
         }
       ],
       "name": "multidict",
-      "purl": "pkg:pypi/multidict@7.2.1",
+      "purl": "pkg:pypi/multidict@7.3.0",
       "type": "library",
-      "version": "7.2.1"
+      "version": "7.3.0"
     },
     {
       "bom-ref": "multiprocess==0.70.19",
@@ -2701,7 +2831,7 @@
       "version": "0.0.13"
     },
     {
-      "bom-ref": "narwhals==2.24.0",
+      "bom-ref": "narwhals==2.31.0",
       "description": "Extremely lightweight compatibility layer between dataframe libraries",
       "externalReferences": [
         {
@@ -2734,12 +2864,12 @@
         }
       ],
       "name": "narwhals",
-      "purl": "pkg:pypi/narwhals@2.24.0",
+      "purl": "pkg:pypi/narwhals@2.31.0",
       "type": "library",
-      "version": "2.24.0"
+      "version": "2.31.0"
     },
     {
-      "bom-ref": "networkx==3.6.1",
+      "bom-ref": "networkx==3.7",
       "description": "Python package for creating and manipulating graphs and networks",
       "externalReferences": [
         {
@@ -2772,12 +2902,12 @@
         }
       ],
       "name": "networkx",
-      "purl": "pkg:pypi/networkx@3.6.1",
+      "purl": "pkg:pypi/networkx@3.7",
       "type": "library",
-      "version": "3.6.1"
+      "version": "3.7"
     },
     {
-      "bom-ref": "numpy==2.4.4",
+      "bom-ref": "numpy==2.5.5",
       "description": "Fundamental package for array computing in Python",
       "externalReferences": [
         {
@@ -2818,9 +2948,9 @@
         }
       ],
       "name": "numpy",
-      "purl": "pkg:pypi/numpy@2.4.4",
+      "purl": "pkg:pypi/numpy@2.5.5",
       "type": "library",
-      "version": "2.4.4"
+      "version": "2.5.5"
     },
     {
       "bom-ref": "oauthlib==4.0.1",
@@ -2882,7 +3012,7 @@
       "version": "4.0.1"
     },
     {
-      "bom-ref": "opencv-python==5.0.0.93",
+      "bom-ref": "opencv-python==5.1.0.95",
       "description": "Wrapper package for OpenCV python bindings.",
       "externalReferences": [
         {
@@ -2900,9 +3030,37 @@
         }
       ],
       "name": "opencv-python",
-      "purl": "pkg:pypi/opencv-python@5.0.0.93",
+      "purl": "pkg:pypi/opencv-python@5.1.0.95",
       "type": "library",
-      "version": "5.0.0.93"
+      "version": "5.1.0.95"
+    },
+    {
+      "bom-ref": "opentelemetry-api==1.46.2",
+      "description": "OpenTelemetry Python API",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata Project-URL: Repository",
+          "type": "vcs",
+          "url": "https://github.com/open-telemetry/opentelemetry-python"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Homepage",
+          "type": "website",
+          "url": "https://github.com/open-telemetry/opentelemetry-python/tree/main/opentelemetry-api"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "opentelemetry-api",
+      "purl": "pkg:pypi/opentelemetry-api@1.46.2",
+      "type": "library",
+      "version": "1.46.2"
     },
     {
       "bom-ref": "packageurl-python==0.17.6",
@@ -2928,7 +3086,7 @@
       "version": "0.17.6"
     },
     {
-      "bom-ref": "packaging==26.3",
+      "bom-ref": "packaging==26.4",
       "description": "Core utilities for Python packages",
       "externalReferences": [
         {
@@ -2949,12 +3107,12 @@
         }
       ],
       "name": "packaging",
-      "purl": "pkg:pypi/packaging@26.3",
+      "purl": "pkg:pypi/packaging@26.4",
       "type": "library",
-      "version": "26.3"
+      "version": "26.4"
     },
     {
-      "bom-ref": "pandas==3.0.5",
+      "bom-ref": "pandas==3.1.2",
       "description": "Powerful data structures for data analysis, time series, and statistics",
       "externalReferences": [
         {
@@ -2963,9 +3121,24 @@
           "url": "https://pandas.pydata.org/docs/"
         },
         {
-          "comment": "from packaging metadata Project-URL: repository",
-          "type": "vcs",
+          "comment": "from packaging metadata Project-URL: issues",
+          "type": "issue-tracker",
+          "url": "https://github.com/pandas-dev/pandas/issues"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: source",
+          "type": "other",
           "url": "https://github.com/pandas-dev/pandas"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: funding",
+          "type": "other",
+          "url": "https://opencollective.com/pandas"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: changelog",
+          "type": "release-notes",
+          "url": "https://pandas.pydata.org/docs/whatsnew/index.html"
         },
         {
           "comment": "from packaging metadata Project-URL: homepage",
@@ -2977,17 +3150,17 @@
         {
           "license": {
             "acknowledgement": "declared",
-            "name": "License :: OSI Approved :: BSD License"
+            "id": "BSD-3-Clause"
           }
         }
       ],
       "name": "pandas",
-      "purl": "pkg:pypi/pandas@3.0.5",
+      "purl": "pkg:pypi/pandas@3.1.2",
       "type": "library",
-      "version": "3.0.5"
+      "version": "3.1.2"
     },
     {
-      "bom-ref": "peewee==4.3.0",
+      "bom-ref": "peewee==4.5.3",
       "description": "a little orm",
       "externalReferences": [
         {
@@ -3007,9 +3180,9 @@
         }
       ],
       "name": "peewee",
-      "purl": "pkg:pypi/peewee@4.3.0",
+      "purl": "pkg:pypi/peewee@4.5.3",
       "type": "library",
-      "version": "4.3.0"
+      "version": "4.5.3"
     },
     {
       "bom-ref": "pillow==13.0.0",
@@ -3070,7 +3243,7 @@
       "version": "13.0.0"
     },
     {
-      "bom-ref": "pip==26.2.2",
+      "bom-ref": "pip==26.3.1",
       "description": "The PyPA recommended tool for installing Python packages.",
       "externalReferences": [
         {
@@ -3103,9 +3276,9 @@
         }
       ],
       "name": "pip",
-      "purl": "pkg:pypi/pip@26.2.2",
+      "purl": "pkg:pypi/pip@26.3.1",
       "type": "library",
-      "version": "26.2.2"
+      "version": "26.3.1"
     },
     {
       "bom-ref": "pip-requirements-parser==32.0.1",
@@ -3131,7 +3304,7 @@
       "version": "32.0.1"
     },
     {
-      "bom-ref": "platformdirs==4.11.3",
+      "bom-ref": "platformdirs==4.15.1",
       "description": "A small Python package for determining appropriate platform-specific dirs, e.g. a `user data dir`.",
       "externalReferences": [
         {
@@ -3169,13 +3342,45 @@
         }
       ],
       "name": "platformdirs",
-      "purl": "pkg:pypi/platformdirs@4.11.3",
+      "purl": "pkg:pypi/platformdirs@4.15.1",
       "type": "library",
-      "version": "4.11.3"
+      "version": "4.15.1"
     },
     {
-      "bom-ref": "pluggy==1.6.0",
+      "bom-ref": "pluggy==1.7.0",
       "description": "plugin and hook calling mechanisms for python",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata Project-URL: Documentation",
+          "type": "documentation",
+          "url": "https://pluggy.readthedocs.io/"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Issues",
+          "type": "issue-tracker",
+          "url": "https://github.com/pytest-dev/pluggy/issues"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Funding",
+          "type": "other",
+          "url": "https://tidelift.com/subscription/pkg/pypi-pluggy"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Changelog",
+          "type": "release-notes",
+          "url": "https://pluggy.readthedocs.io/en/latest/changelog.html"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Repository",
+          "type": "vcs",
+          "url": "https://github.com/pytest-dev/pluggy"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Homepage",
+          "type": "website",
+          "url": "https://github.com/pytest-dev/pluggy"
+        }
+      ],
       "licenses": [
         {
           "license": {
@@ -3185,13 +3390,13 @@
         }
       ],
       "name": "pluggy",
-      "purl": "pkg:pypi/pluggy@1.6.0",
+      "purl": "pkg:pypi/pluggy@1.7.0",
       "type": "library",
-      "version": "1.6.0"
+      "version": "1.7.0"
     },
     {
-      "bom-ref": "portalocker==3.2.0",
-      "description": "Wraps the portalocker recipe for easy usage",
+      "bom-ref": "portalocker==4.5.0",
+      "description": "Cross-platform file locking, with Redis, PID-file and bounded-semaphore locks",
       "externalReferences": [
         {
           "comment": "from packaging metadata Project-URL: documentation",
@@ -3199,13 +3404,28 @@
           "url": "https://portalocker.readthedocs.io/en/latest/"
         },
         {
-          "comment": "from packaging metadata Project-URL: bugs",
-          "type": "other",
+          "comment": "from packaging metadata Project-URL: Issues",
+          "type": "issue-tracker",
           "url": "https://github.com/wolph/portalocker/issues"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Funding",
+          "type": "other",
+          "url": "https://github.com/sponsors/wolph"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Changelog",
+          "type": "release-notes",
+          "url": "https://github.com/wolph/portalocker/releases"
         },
         {
           "comment": "from packaging metadata Project-URL: repository",
           "type": "vcs",
+          "url": "https://github.com/wolph/portalocker/"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: homepage",
+          "type": "website",
           "url": "https://github.com/wolph/portalocker/"
         }
       ],
@@ -3218,12 +3438,12 @@
         }
       ],
       "name": "portalocker",
-      "purl": "pkg:pypi/portalocker@3.2.0",
+      "purl": "pkg:pypi/portalocker@4.5.0",
       "type": "library",
-      "version": "3.2.0"
+      "version": "4.5.0"
     },
     {
-      "bom-ref": "primp==1.3.1",
+      "bom-ref": "primp==2.0.2",
       "description": "HTTP client that can impersonate web browsers",
       "externalReferences": [
         {
@@ -3233,9 +3453,9 @@
         }
       ],
       "name": "primp",
-      "purl": "pkg:pypi/primp@1.3.1",
+      "purl": "pkg:pypi/primp@2.0.2",
       "type": "library",
-      "version": "1.3.1"
+      "version": "2.0.2"
     },
     {
       "bom-ref": "propcache==0.5.4",
@@ -3296,7 +3516,7 @@
       "version": "0.5.4"
     },
     {
-      "bom-ref": "proto-plus==1.28.3",
+      "bom-ref": "proto-plus==1.29.0",
       "description": "Beautiful, Pythonic protocol buffers",
       "externalReferences": [
         {
@@ -3324,12 +3544,12 @@
         }
       ],
       "name": "proto-plus",
-      "purl": "pkg:pypi/proto-plus@1.28.3",
+      "purl": "pkg:pypi/proto-plus@1.29.0",
       "type": "library",
-      "version": "1.28.3"
+      "version": "1.29.0"
     },
     {
-      "bom-ref": "protobuf==7.35.1",
+      "bom-ref": "protobuf==7.37.0",
       "externalReferences": [
         {
           "comment": "from packaging metadata: Home-page",
@@ -3337,10 +3557,18 @@
           "url": "https://developers.google.com/protocol-buffers/"
         }
       ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
       "name": "protobuf",
-      "purl": "pkg:pypi/protobuf@7.35.1",
+      "purl": "pkg:pypi/protobuf@7.37.0",
       "type": "library",
-      "version": "7.35.1"
+      "version": "7.37.0"
     },
     {
       "bom-ref": "psutil==7.2.2",
@@ -3366,7 +3594,7 @@
       "version": "7.2.2"
     },
     {
-      "bom-ref": "py-serializable==2.1.0",
+      "bom-ref": "py-serializable==2.2.0",
       "description": "Library for serializing and deserializing Python Objects to and from JSON and XML.",
       "externalReferences": [
         {
@@ -3378,6 +3606,11 @@
           "comment": "from packaging metadata Project-URL: Bug Tracker",
           "type": "issue-tracker",
           "url": "https://github.com/madpah/serializable/issues"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Changelog",
+          "type": "release-notes",
+          "url": "https://github.com/madpah/serializable/releases"
         },
         {
           "comment": "from packaging metadata Project-URL: Repository",
@@ -3405,9 +3638,9 @@
         }
       ],
       "name": "py-serializable",
-      "purl": "pkg:pypi/py-serializable@2.1.0",
+      "purl": "pkg:pypi/py-serializable@2.2.0",
       "type": "library",
-      "version": "2.1.0"
+      "version": "2.2.0"
     },
     {
       "bom-ref": "pyarrow==26.0.1",
@@ -3529,7 +3762,7 @@
       "version": "0.4.2"
     },
     {
-      "bom-ref": "pycparser==3.0",
+      "bom-ref": "pycparser==3.12",
       "description": "C parser in Python",
       "externalReferences": [
         {
@@ -3547,18 +3780,18 @@
         }
       ],
       "name": "pycparser",
-      "purl": "pkg:pypi/pycparser@3.0",
+      "purl": "pkg:pypi/pycparser@3.12",
       "type": "library",
-      "version": "3.0"
+      "version": "3.12"
     },
     {
-      "bom-ref": "pydantic==2.13.3",
+      "bom-ref": "pydantic==2.14.4",
       "description": "Data validation using Python type hints",
       "externalReferences": [
         {
           "comment": "from packaging metadata Project-URL: Documentation",
           "type": "documentation",
-          "url": "https://docs.pydantic.dev"
+          "url": "https://pydantic.dev/docs/validation/latest/get-started/"
         },
         {
           "comment": "from packaging metadata Project-URL: Source",
@@ -3573,7 +3806,7 @@
         {
           "comment": "from packaging metadata Project-URL: Changelog",
           "type": "release-notes",
-          "url": "https://docs.pydantic.dev/latest/changelog/"
+          "url": "https://pydantic.dev/docs/validation/latest/get-started/changelog/"
         },
         {
           "comment": "from packaging metadata Project-URL: Homepage",
@@ -3590,12 +3823,12 @@
         }
       ],
       "name": "pydantic",
-      "purl": "pkg:pypi/pydantic@2.13.3",
+      "purl": "pkg:pypi/pydantic@2.14.4",
       "type": "library",
-      "version": "2.13.3"
+      "version": "2.14.4"
     },
     {
-      "bom-ref": "pydantic_core==2.46.3",
+      "bom-ref": "pydantic_core==2.50.5",
       "description": "Core functionality for Pydantic validation and serialization",
       "externalReferences": [
         {
@@ -3628,12 +3861,12 @@
         }
       ],
       "name": "pydantic_core",
-      "purl": "pkg:pypi/pydantic-core@2.46.3",
+      "purl": "pkg:pypi/pydantic-core@2.50.5",
       "type": "library",
-      "version": "2.46.3"
+      "version": "2.50.5"
     },
     {
-      "bom-ref": "pyflakes==3.4.0",
+      "bom-ref": "pyflakes==4.1.0",
       "description": "passive checker of Python programs",
       "externalReferences": [
         {
@@ -3651,12 +3884,12 @@
         }
       ],
       "name": "pyflakes",
-      "purl": "pkg:pypi/pyflakes@3.4.0",
+      "purl": "pkg:pypi/pyflakes@4.1.0",
       "type": "library",
-      "version": "3.4.0"
+      "version": "4.1.0"
     },
     {
-      "bom-ref": "pyparsing==3.3.2",
+      "bom-ref": "pyparsing==3.3.4",
       "description": "pyparsing - Classes and methods to define and execute parsing grammars",
       "externalReferences": [
         {
@@ -3684,12 +3917,12 @@
         }
       ],
       "name": "pyparsing",
-      "purl": "pkg:pypi/pyparsing@3.3.2",
+      "purl": "pkg:pypi/pyparsing@3.3.4",
       "type": "library",
-      "version": "3.3.2"
+      "version": "3.3.4"
     },
     {
-      "bom-ref": "pytest==9.1.1",
+      "bom-ref": "pytest==9.2.0",
       "description": "pytest: simple powerful testing with Python",
       "externalReferences": [
         {
@@ -3732,12 +3965,12 @@
         }
       ],
       "name": "pytest",
-      "purl": "pkg:pypi/pytest@9.1.1",
+      "purl": "pkg:pypi/pytest@9.2.0",
       "type": "library",
-      "version": "9.1.1"
+      "version": "9.2.0"
     },
     {
-      "bom-ref": "pytest-asyncio==1.4.0",
+      "bom-ref": "pytest-asyncio==1.5.0",
       "description": "Pytest support for asyncio",
       "externalReferences": [
         {
@@ -3775,12 +4008,12 @@
         }
       ],
       "name": "pytest-asyncio",
-      "purl": "pkg:pypi/pytest-asyncio@1.4.0",
+      "purl": "pkg:pypi/pytest-asyncio@1.5.0",
       "type": "library",
-      "version": "1.4.0"
+      "version": "1.5.0"
     },
     {
-      "bom-ref": "python-dateutil==2.9.0.post0",
+      "bom-ref": "python-dateutil==4.0.0",
       "description": "Extensions to the standard Python datetime module",
       "externalReferences": [
         {
@@ -3794,7 +4027,7 @@
           "url": "https://github.com/dateutil/dateutil"
         },
         {
-          "comment": "from packaging metadata: Home-page",
+          "comment": "from packaging metadata Project-URL: Homepage",
           "type": "website",
           "url": "https://github.com/dateutil/dateutil"
         }
@@ -3803,20 +4036,14 @@
         {
           "license": {
             "acknowledgement": "declared",
-            "name": "License :: OSI Approved :: Apache Software License"
-          }
-        },
-        {
-          "license": {
-            "acknowledgement": "declared",
-            "name": "License :: OSI Approved :: BSD License"
+            "id": "BSD-3-Clause"
           }
         }
       ],
       "name": "python-dateutil",
-      "purl": "pkg:pypi/python-dateutil@2.9.0.post0",
+      "purl": "pkg:pypi/python-dateutil@4.0.0",
       "type": "library",
-      "version": "2.9.0.post0"
+      "version": "4.0.0"
     },
     {
       "bom-ref": "python-dotenv==1.2.4",
@@ -3842,7 +4069,7 @@
       "version": "1.2.4"
     },
     {
-      "bom-ref": "python-multipart==0.0.34",
+      "bom-ref": "python-multipart==0.0.36",
       "description": "A streaming multipart parser for Python",
       "externalReferences": [
         {
@@ -3858,7 +4085,7 @@
         {
           "comment": "from packaging metadata Project-URL: Changelog",
           "type": "release-notes",
-          "url": "https://github.com/Kludex/python-multipart/blob/master/CHANGELOG.md"
+          "url": "https://github.com/Kludex/python-multipart/releases"
         },
         {
           "comment": "from packaging metadata Project-URL: Homepage",
@@ -3875,9 +4102,9 @@
         }
       ],
       "name": "python-multipart",
-      "purl": "pkg:pypi/python-multipart@0.0.34",
+      "purl": "pkg:pypi/python-multipart@0.0.36",
       "type": "library",
-      "version": "0.0.34"
+      "version": "0.0.36"
     },
     {
       "bom-ref": "pytz==2026.6",
@@ -3918,7 +4145,7 @@
       "version": "2026.6"
     },
     {
-      "bom-ref": "qdrant-client==1.19.1",
+      "bom-ref": "qdrant-client==1.20.1",
       "description": "Client library for the Qdrant vector search engine",
       "externalReferences": [
         {
@@ -3947,12 +4174,12 @@
         }
       ],
       "name": "qdrant-client",
-      "purl": "pkg:pypi/qdrant-client@1.19.1",
+      "purl": "pkg:pypi/qdrant-client@1.20.1",
       "type": "library",
-      "version": "1.19.1"
+      "version": "1.20.1"
     },
     {
-      "bom-ref": "redis==7.4.0",
+      "bom-ref": "redis==8.2.1",
       "description": "Python client for Redis database and key-value store",
       "externalReferences": [
         {
@@ -3990,9 +4217,9 @@
         }
       ],
       "name": "redis",
-      "purl": "pkg:pypi/redis@7.4.0",
+      "purl": "pkg:pypi/redis@8.2.1",
       "type": "library",
-      "version": "7.4.0"
+      "version": "8.2.1"
     },
     {
       "bom-ref": "referencing==0.37.0",
@@ -4048,7 +4275,7 @@
       "version": "0.37.0"
     },
     {
-      "bom-ref": "regex==2026.7.19",
+      "bom-ref": "regex==2026.12.10",
       "description": "Alternative regular expression module, to replace re.",
       "externalReferences": [
         {
@@ -4064,9 +4291,9 @@
         }
       ],
       "name": "regex",
-      "purl": "pkg:pypi/regex@2026.7.19",
+      "purl": "pkg:pypi/regex@2026.12.10",
       "type": "library",
-      "version": "2026.7.19"
+      "version": "2026.12.10"
     },
     {
       "bom-ref": "requests==2.34.2",
@@ -4244,7 +4471,7 @@
       "version": "15.0.0"
     },
     {
-      "bom-ref": "rpds-py==2026.6.3",
+      "bom-ref": "rpds-py==2026.9.1",
       "description": "Python bindings to Rust's persistent data structures (rpds)",
       "externalReferences": [
         {
@@ -4292,9 +4519,9 @@
         }
       ],
       "name": "rpds-py",
-      "purl": "pkg:pypi/rpds-py@2026.6.3",
+      "purl": "pkg:pypi/rpds-py@2026.9.1",
       "type": "library",
-      "version": "2026.6.3"
+      "version": "2026.9.1"
     },
     {
       "bom-ref": "safetensors==0.8.0",
@@ -4330,7 +4557,7 @@
       "version": "0.8.0"
     },
     {
-      "bom-ref": "scikit-learn==1.9.0",
+      "bom-ref": "scikit-learn==1.10.0",
       "description": "A set of python modules for machine learning and data mining",
       "externalReferences": [
         {
@@ -4368,12 +4595,12 @@
         }
       ],
       "name": "scikit-learn",
-      "purl": "pkg:pypi/scikit-learn@1.9.0",
+      "purl": "pkg:pypi/scikit-learn@1.10.0",
       "type": "library",
-      "version": "1.9.0"
+      "version": "1.10.0"
     },
     {
-      "bom-ref": "scipy==1.18.0",
+      "bom-ref": "scipy==1.18.1",
       "description": "Fundamental algorithms for scientific computing in Python",
       "externalReferences": [
         {
@@ -4411,12 +4638,12 @@
         }
       ],
       "name": "scipy",
-      "purl": "pkg:pypi/scipy@1.18.0",
+      "purl": "pkg:pypi/scipy@1.18.1",
       "type": "library",
-      "version": "1.18.0"
+      "version": "1.18.1"
     },
     {
-      "bom-ref": "sentence-transformers==6.1.0",
+      "bom-ref": "sentence-transformers==6.3.0",
       "description": "Embeddings, Retrieval, and Reranking",
       "externalReferences": [
         {
@@ -4439,12 +4666,12 @@
         }
       ],
       "name": "sentence-transformers",
-      "purl": "pkg:pypi/sentence-transformers@6.1.0",
+      "purl": "pkg:pypi/sentence-transformers@6.3.0",
       "type": "library",
-      "version": "6.1.0"
+      "version": "6.3.0"
     },
     {
-      "bom-ref": "sentencepiece==0.2.2",
+      "bom-ref": "sentencepiece==0.2.3",
       "description": "Unsupervised text tokenizer and detokenizer.",
       "externalReferences": [
         {
@@ -4462,9 +4689,9 @@
         }
       ],
       "name": "sentencepiece",
-      "purl": "pkg:pypi/sentencepiece@0.2.2",
+      "purl": "pkg:pypi/sentencepiece@0.2.3",
       "type": "library",
-      "version": "0.2.2"
+      "version": "0.2.3"
     },
     {
       "bom-ref": "setuptools==84.2.1",
@@ -4569,7 +4796,7 @@
       "version": "2.4.0"
     },
     {
-      "bom-ref": "sounddevice==0.5.5",
+      "bom-ref": "sounddevice==0.5.6",
       "description": "Play and Record Sound with Python",
       "externalReferences": [
         {
@@ -4597,12 +4824,12 @@
         }
       ],
       "name": "sounddevice",
-      "purl": "pkg:pypi/sounddevice@0.5.5",
+      "purl": "pkg:pypi/sounddevice@0.5.6",
       "type": "library",
-      "version": "0.5.5"
+      "version": "0.5.6"
     },
     {
-      "bom-ref": "soupsieve==2.10",
+      "bom-ref": "soupsieve==4.1.5",
       "description": "A modern CSS selector implementation for Beautiful Soup.",
       "externalReferences": [
         {
@@ -4620,12 +4847,12 @@
         }
       ],
       "name": "soupsieve",
-      "purl": "pkg:pypi/soupsieve@2.10",
+      "purl": "pkg:pypi/soupsieve@4.1.5",
       "type": "library",
-      "version": "2.10"
+      "version": "4.1.5"
     },
     {
-      "bom-ref": "starlette==1.6.0",
+      "bom-ref": "starlette==1.10.0",
       "description": "The little ASGI library that shines.",
       "externalReferences": [
         {
@@ -4663,9 +4890,9 @@
         }
       ],
       "name": "starlette",
-      "purl": "pkg:pypi/starlette@1.6.0",
+      "purl": "pkg:pypi/starlette@1.10.0",
       "type": "library",
-      "version": "1.6.0"
+      "version": "1.10.0"
     },
     {
       "bom-ref": "sympy==1.14.0",
@@ -4696,11 +4923,11 @@
       "version": "1.14.0"
     },
     {
-      "bom-ref": "threadpoolctl==3.6.0",
+      "bom-ref": "threadpoolctl==3.8.0",
       "description": "threadpoolctl",
       "externalReferences": [
         {
-          "comment": "from packaging metadata: Home-page",
+          "comment": "from packaging metadata Project-URL: homepage",
           "type": "website",
           "url": "https://github.com/joblib/threadpoolctl"
         }
@@ -4711,21 +4938,15 @@
             "acknowledgement": "declared",
             "id": "BSD-3-Clause"
           }
-        },
-        {
-          "license": {
-            "acknowledgement": "declared",
-            "name": "License :: OSI Approved :: BSD License"
-          }
         }
       ],
       "name": "threadpoolctl",
-      "purl": "pkg:pypi/threadpoolctl@3.6.0",
+      "purl": "pkg:pypi/threadpoolctl@3.8.0",
       "type": "library",
-      "version": "3.6.0"
+      "version": "3.8.0"
     },
     {
-      "bom-ref": "tokenizers==0.22.2",
+      "bom-ref": "tokenizers==0.23.3",
       "externalReferences": [
         {
           "comment": "from packaging metadata Project-URL: Source",
@@ -4747,12 +4968,45 @@
         }
       ],
       "name": "tokenizers",
-      "purl": "pkg:pypi/tokenizers@0.22.2",
+      "purl": "pkg:pypi/tokenizers@0.23.3",
       "type": "library",
-      "version": "0.22.2"
+      "version": "0.23.3"
     },
     {
-      "bom-ref": "torch==2.13.0",
+      "bom-ref": "tomlkit==0.15.3",
+      "description": "Style preserving TOML library",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata Project-URL: Changelog",
+          "type": "release-notes",
+          "url": "https://github.com/python-poetry/tomlkit/blob/master/CHANGELOG.md"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Repository",
+          "type": "vcs",
+          "url": "https://github.com/python-poetry/tomlkit"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Homepage",
+          "type": "website",
+          "url": "https://github.com/python-poetry/tomlkit"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "tomlkit",
+      "purl": "pkg:pypi/tomlkit@0.15.3",
+      "type": "library",
+      "version": "0.15.3"
+    },
+    {
+      "bom-ref": "torch==2.16.0",
       "description": "Tensors and Dynamic neural networks in Python with strong GPU acceleration",
       "externalReferences": [
         {
@@ -4784,16 +5038,16 @@
       "licenses": [
         {
           "acknowledgement": "declared",
-          "expression": "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND MIT"
+          "expression": "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND ISC AND MIT AND Zlib"
         }
       ],
       "name": "torch",
-      "purl": "pkg:pypi/torch@2.13.0",
+      "purl": "pkg:pypi/torch@2.16.0",
       "type": "library",
-      "version": "2.13.0"
+      "version": "2.16.0"
     },
     {
-      "bom-ref": "torchvision==0.28.0",
+      "bom-ref": "torchvision==0.29.2",
       "description": "image and video datasets and models for torch deep learning",
       "externalReferences": [
         {
@@ -4803,12 +5057,12 @@
         }
       ],
       "name": "torchvision",
-      "purl": "pkg:pypi/torchvision@0.28.0",
+      "purl": "pkg:pypi/torchvision@0.29.2",
       "type": "library",
-      "version": "0.28.0"
+      "version": "0.29.2"
     },
     {
-      "bom-ref": "tqdm==4.70.1",
+      "bom-ref": "tqdm==4.70.2",
       "description": "Fast, Extensible Progress Meter",
       "externalReferences": [
         {
@@ -4839,12 +5093,12 @@
         }
       ],
       "name": "tqdm",
-      "purl": "pkg:pypi/tqdm@4.70.1",
+      "purl": "pkg:pypi/tqdm@4.70.2",
       "type": "library",
-      "version": "4.70.1"
+      "version": "4.70.2"
     },
     {
-      "bom-ref": "transformers==5.15.0",
+      "bom-ref": "transformers==5.27.1",
       "description": "Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training.",
       "externalReferences": [
         {
@@ -4861,6 +5115,14 @@
         },
         {
           "name": "cdx:python:package:required-extra",
+          "value": "chat-template"
+        },
+        {
+          "name": "cdx:python:package:required-extra",
+          "value": "kernels"
+        },
+        {
+          "name": "cdx:python:package:required-extra",
           "value": "video"
         },
         {
@@ -4868,12 +5130,40 @@
           "value": "vision"
         }
       ],
-      "purl": "pkg:pypi/transformers@5.15.0",
+      "purl": "pkg:pypi/transformers@5.27.1",
       "type": "library",
-      "version": "5.15.0"
+      "version": "5.27.1"
     },
     {
-      "bom-ref": "typer==0.27.1",
+      "bom-ref": "truststore==0.10.5",
+      "description": "Verify certificates using native system trust stores",
+      "externalReferences": [
+        {
+          "comment": "from packaging metadata Project-URL: Documentation",
+          "type": "documentation",
+          "url": "https://truststore.readthedocs.io"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Source",
+          "type": "other",
+          "url": "https://github.com/sethmlarson/truststore"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "acknowledgement": "declared",
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "truststore",
+      "purl": "pkg:pypi/truststore@0.10.5",
+      "type": "library",
+      "version": "0.10.5"
+    },
+    {
+      "bom-ref": "typer==0.29.4",
       "description": "Typer, build great CLIs. Easy to code. Based on Python type hints.",
       "externalReferences": [
         {
@@ -4911,12 +5201,12 @@
         }
       ],
       "name": "typer",
-      "purl": "pkg:pypi/typer@0.27.1",
+      "purl": "pkg:pypi/typer@0.29.4",
       "type": "library",
-      "version": "0.27.1"
+      "version": "0.29.4"
     },
     {
-      "bom-ref": "typing-inspection==0.4.4",
+      "bom-ref": "typing-inspection==0.4.5",
       "description": "Runtime typing introspection tools",
       "externalReferences": [
         {
@@ -4949,9 +5239,9 @@
         }
       ],
       "name": "typing-inspection",
-      "purl": "pkg:pypi/typing-inspection@0.4.4",
+      "purl": "pkg:pypi/typing-inspection@0.4.5",
       "type": "library",
-      "version": "0.4.4"
+      "version": "0.4.5"
     },
     {
       "bom-ref": "typing_extensions==4.16.0",
@@ -5040,7 +5330,7 @@
       "version": "2026.6"
     },
     {
-      "bom-ref": "tzlocal==5.4.4",
+      "bom-ref": "tzlocal==5.4.5",
       "description": "tzinfo object for the local timezone",
       "externalReferences": [
         {
@@ -5068,12 +5358,12 @@
         }
       ],
       "name": "tzlocal",
-      "purl": "pkg:pypi/tzlocal@5.4.4",
+      "purl": "pkg:pypi/tzlocal@5.4.5",
       "type": "library",
-      "version": "5.4.4"
+      "version": "5.4.5"
     },
     {
-      "bom-ref": "unsloth_zoo==2026.11.8",
+      "bom-ref": "unsloth_zoo==2026.12.8",
       "description": "Utils for Unsloth",
       "externalReferences": [
         {
@@ -5101,9 +5391,9 @@
         }
       ],
       "name": "unsloth_zoo",
-      "purl": "pkg:pypi/unsloth-zoo@2026.11.8",
+      "purl": "pkg:pypi/unsloth-zoo@2026.12.8",
       "type": "library",
-      "version": "2026.11.8"
+      "version": "2026.12.8"
     },
     {
       "bom-ref": "uri-template==1.3.0",
@@ -5149,7 +5439,7 @@
       "version": "4.2.0"
     },
     {
-      "bom-ref": "urllib3==2.8.0",
+      "bom-ref": "urllib3==2.8.1",
       "description": "HTTP library with thread-safe connection pooling, file post, and more.",
       "externalReferences": [
         {
@@ -5187,12 +5477,12 @@
         }
       ],
       "name": "urllib3",
-      "purl": "pkg:pypi/urllib3@2.8.0",
+      "purl": "pkg:pypi/urllib3@2.8.1",
       "type": "library",
-      "version": "2.8.0"
+      "version": "2.8.1"
     },
     {
-      "bom-ref": "uvicorn==0.46.0",
+      "bom-ref": "uvicorn==0.58.0",
       "description": "The lightning-fast ASGI server.",
       "externalReferences": [
         {
@@ -5203,12 +5493,12 @@
         {
           "comment": "from packaging metadata Project-URL: Funding",
           "type": "other",
-          "url": "https://github.com/sponsors/encode"
+          "url": "https://github.com/sponsors/Kludex"
         },
         {
           "comment": "from packaging metadata Project-URL: Changelog",
           "type": "release-notes",
-          "url": "https://uvicorn.dev/release-notes"
+          "url": "https://github.com/Kludex/uvicorn/releases"
         },
         {
           "comment": "from packaging metadata Project-URL: Homepage",
@@ -5231,12 +5521,12 @@
           "value": "standard"
         }
       ],
-      "purl": "pkg:pypi/uvicorn@0.46.0",
+      "purl": "pkg:pypi/uvicorn@0.58.0",
       "type": "library",
-      "version": "0.46.0"
+      "version": "0.58.0"
     },
     {
-      "bom-ref": "uvloop==0.22.1",
+      "bom-ref": "uvloop==0.24.0",
       "description": "Fast implementation of asyncio event loop on top of libuv",
       "externalReferences": [
         {
@@ -5260,12 +5550,12 @@
         }
       ],
       "name": "uvloop",
-      "purl": "pkg:pypi/uvloop@0.22.1",
+      "purl": "pkg:pypi/uvloop@0.24.0",
       "type": "library",
-      "version": "0.22.1"
+      "version": "0.24.0"
     },
     {
-      "bom-ref": "watchfiles==1.2.0",
+      "bom-ref": "watchfiles==1.3.0",
       "description": "Simple, modern and high performance file watching and code reload in python.",
       "externalReferences": [
         {
@@ -5308,9 +5598,9 @@
         }
       ],
       "name": "watchfiles",
-      "purl": "pkg:pypi/watchfiles@1.2.0",
+      "purl": "pkg:pypi/watchfiles@1.3.0",
       "type": "library",
-      "version": "1.2.0"
+      "version": "1.3.0"
     },
     {
       "bom-ref": "webcolors==25.10.0",
@@ -5347,7 +5637,7 @@
       "version": "25.10.0"
     },
     {
-      "bom-ref": "websockets==17.0.1",
+      "bom-ref": "websockets==17.4",
       "description": "An implementation of the WebSocket Protocol (RFC 6455 & 7692)",
       "externalReferences": [
         {
@@ -5385,9 +5675,9 @@
         }
       ],
       "name": "websockets",
-      "purl": "pkg:pypi/websockets@17.0.1",
+      "purl": "pkg:pypi/websockets@17.4",
       "type": "library",
-      "version": "17.0.1"
+      "version": "17.4"
     },
     {
       "bom-ref": "wheel==0.48.0",
@@ -5509,11 +5799,31 @@
       "version": "1.25.1"
     },
     {
-      "bom-ref": "yfinance==1.3.0",
+      "bom-ref": "yfinance==1.8.0",
       "description": "Download market data from Yahoo! Finance API",
       "externalReferences": [
         {
-          "comment": "from packaging metadata: Home-page",
+          "comment": "from packaging metadata Project-URL: Documentation",
+          "type": "documentation",
+          "url": "https://ranaroussi.github.io/yfinance"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Issues",
+          "type": "issue-tracker",
+          "url": "https://github.com/ranaroussi/yfinance/issues"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Changelog",
+          "type": "release-notes",
+          "url": "https://github.com/ranaroussi/yfinance/blob/main/CHANGELOG.rst"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Repository",
+          "type": "vcs",
+          "url": "https://github.com/ranaroussi/yfinance"
+        },
+        {
+          "comment": "from packaging metadata Project-URL: Homepage",
           "type": "website",
           "url": "https://github.com/ranaroussi/yfinance"
         }
@@ -5522,26 +5832,32 @@
         {
           "license": {
             "acknowledgement": "declared",
+            "id": "Apache-2.0"
+          }
+        },
+        {
+          "license": {
+            "acknowledgement": "declared",
             "name": "License :: OSI Approved :: Apache Software License"
           }
         }
       ],
       "name": "yfinance",
-      "purl": "pkg:pypi/yfinance@1.3.0",
+      "purl": "pkg:pypi/yfinance@1.8.0",
       "type": "library",
-      "version": "1.3.0"
+      "version": "1.8.0"
     }
   ],
   "dependencies": [
     {
       "dependsOn": [
-        "anyio==4.14.2",
-        "packaging==26.3",
-        "protobuf==7.35.1",
-        "pytest==9.1.1",
+        "anyio==4.16.0",
+        "packaging==26.4",
+        "protobuf==7.37.0",
+        "pytest==9.2.0",
         "pytz==2026.6",
-        "redis==7.4.0",
-        "tzlocal==5.4.4"
+        "redis==8.2.1",
+        "tzlocal==5.4.5"
       ],
       "ref": "APScheduler==3.11.3"
     },
@@ -5555,10 +5871,10 @@
       "ref": "MarkupSafe==3.0.4"
     },
     {
-      "ref": "PyYAML==6.0.4"
+      "ref": "PyYAML==6.0.5"
     },
     {
-      "ref": "Pygments==2.20.0"
+      "ref": "Pygments==2.21.0"
     },
     {
       "ref": "aiohappyeyeballs==2.7.1"
@@ -5569,7 +5885,7 @@
         "aiosignal==1.4.0",
         "attrs==26.1.0",
         "frozenlist==1.8.0",
-        "multidict==7.2.1",
+        "multidict==7.3.0",
         "propcache==0.5.4",
         "typing_extensions==4.16.0",
         "yarl==1.25.1"
@@ -5584,22 +5900,22 @@
       "ref": "aiosignal==1.4.0"
     },
     {
-      "ref": "annotated-doc==0.0.5"
+      "ref": "annotated-doc==0.0.7"
     },
     {
       "ref": "annotated-types==0.8.0"
     },
     {
       "dependsOn": [
-        "idna==3.20",
+        "idna==3.22",
         "typing_extensions==4.16.0"
       ],
-      "ref": "anyio==4.14.2"
+      "ref": "anyio==4.16.0"
     },
     {
       "dependsOn": [
-        "pytest==9.1.1",
-        "python-dateutil==2.9.0.post0",
+        "pytest==9.2.0",
+        "python-dateutil==4.0.0",
         "pytz==2026.6",
         "tzdata==2026.6"
       ],
@@ -5610,17 +5926,17 @@
     },
     {
       "dependsOn": [
-        "chardet==5.2.0",
+        "chardet==7.7.0",
         "charset-normalizer==3.5.3",
-        "lxml==6.1.3",
-        "soupsieve==2.10",
+        "lxml==6.2.1",
+        "soupsieve==4.1.5",
         "typing_extensions==4.16.0"
       ],
       "ref": "beautifulsoup4==4.15.0"
     },
     {
       "dependsOn": [
-        "pytest==9.1.1"
+        "pytest==9.2.0"
       ],
       "ref": "boolean.py==5.0"
     },
@@ -5629,103 +5945,104 @@
     },
     {
       "dependsOn": [
-        "pycparser==3.0"
+        "pycparser==3.12"
       ],
       "ref": "cffi==2.1.1"
     },
     {
-      "ref": "chardet==5.2.0"
+      "ref": "chardet==7.7.0"
     },
     {
       "ref": "charset-normalizer==3.5.3"
     },
     {
-      "ref": "click==8.4.2"
+      "ref": "click==8.5.1"
+    },
+    {
+      "ref": "cloudpickle==3.1.3"
     },
     {
       "dependsOn": [
         "cffi==2.1.1",
         "typing_extensions==4.16.0"
       ],
-      "ref": "cryptography==50.0.2"
+      "ref": "cryptography==51.0.1"
     },
     {
       "dependsOn": [
         "certifi==2026.11.20",
         "cffi==2.1.1",
         "charset-normalizer==3.5.3",
-        "cryptography==50.0.2",
-        "httpx==0.28.1",
-        "pytest-asyncio==1.4.0",
-        "pytest==9.1.1",
-        "python-multipart==0.0.34",
+        "cryptography==51.0.1",
+        "httpx==0.29.0",
+        "pytest-asyncio==1.5.0",
+        "pytest==9.2.0",
+        "python-multipart==0.0.36",
         "rich==15.0.0",
         "typing_extensions==4.16.0",
-        "uvicorn==0.46.0",
-        "websockets==17.0.1",
+        "uvicorn==0.58.0",
+        "websockets==17.4",
         "wheel==0.48.0"
       ],
-      "ref": "curl_cffi==0.16.0"
+      "ref": "curl_cffi==0.17.1"
     },
     {
       "dependsOn": [
-        "chardet==5.2.0",
-        "cyclonedx-python-lib==11.12.0",
+        "chardet==7.7.0",
+        "cyclonedx-python-lib==11.14.0",
         "packageurl-python==0.17.6",
-        "packaging==26.3",
+        "packaging==26.4",
         "pip-requirements-parser==32.0.1"
       ],
-      "ref": "cyclonedx-bom==7.3.1"
+      "ref": "cyclonedx-bom==9.0.2"
     },
     {
       "dependsOn": [
         "jsonschema==4.26.0",
         "license-expression==30.4.4",
-        "lxml==6.1.3",
+        "lxml==6.2.1",
         "packageurl-python==0.17.6",
-        "py-serializable==2.1.0",
+        "py-serializable==2.2.0",
         "referencing==0.37.0",
         "sortedcontainers==2.4.0",
         "typing_extensions==4.16.0"
       ],
-      "ref": "cyclonedx-python-lib==11.12.0"
+      "ref": "cyclonedx-python-lib==11.14.0"
     },
     {
       "dependsOn": [
-        "PyYAML==6.0.4",
+        "PyYAML==6.0.5",
         "aiohttp==3.14.5",
         "dill==0.4.1",
-        "filelock==4.3.1",
-        "fsspec==2026.2.0",
-        "httpx==0.28.1",
-        "huggingface_hub==1.27.0",
-        "joblib==1.5.3",
+        "filelock==4.6.1",
+        "fsspec==2026.9.0",
+        "huggingface_hub==2.8.0",
+        "joblib==1.6.0",
         "multiprocess==0.70.19",
-        "numpy==2.4.4",
-        "packaging==26.3",
-        "pandas==3.0.5",
+        "numpy==2.5.5",
+        "packaging==26.4",
+        "pandas==3.1.2",
         "pillow==13.0.0",
-        "protobuf==7.35.1",
+        "protobuf==7.37.0",
         "pyarrow==26.0.1",
-        "pytest==9.1.1",
-        "requests==2.34.2",
-        "torch==2.13.0",
-        "tqdm==4.70.1",
-        "transformers==5.15.0",
+        "pytest==9.2.0",
+        "torch==2.16.0",
+        "tqdm==4.70.2",
+        "transformers==5.27.1",
         "xxhash==4.1.0"
       ],
-      "ref": "datasets==4.8.5"
+      "ref": "datasets==5.2.0"
     },
     {
       "dependsOn": [
-        "click==8.4.2",
-        "fastapi==0.136.1",
-        "lxml==6.1.3",
-        "primp==1.3.1",
-        "pytest==9.1.1",
-        "uvicorn==0.46.0"
+        "click==8.5.1",
+        "fastapi==0.168.2",
+        "lxml==6.2.1",
+        "primp==2.0.2",
+        "pytest==9.2.0",
+        "uvicorn==0.58.0"
       ],
-      "ref": "ddgs==9.14.1"
+      "ref": "ddgs==9.16.1"
     },
     {
       "ref": "defusedxml==0.7.1"
@@ -5736,26 +6053,29 @@
     {
       "dependsOn": [
         "Jinja2==3.1.6",
-        "PyYAML==6.0.4",
-        "annotated-doc==0.0.5",
-        "httpx==0.28.1",
-        "pydantic==2.13.3",
-        "python-multipart==0.0.34",
-        "starlette==1.6.0",
-        "typing-inspection==0.4.4",
+        "PyYAML==6.0.5",
+        "annotated-doc==0.0.7",
+        "anyio==4.16.0",
+        "httpx2==2.18.1",
+        "httpx==0.29.0",
+        "opentelemetry-api==1.46.2",
+        "pydantic==2.14.4",
+        "python-multipart==0.0.36",
+        "starlette==1.10.0",
+        "typing-inspection==0.4.5",
         "typing_extensions==4.16.0",
-        "uvicorn==0.46.0"
+        "uvicorn==0.58.0"
       ],
-      "ref": "fastapi==0.136.1"
+      "ref": "fastapi==0.168.2"
     },
     {
-      "ref": "filelock==4.3.1"
+      "ref": "filelock==4.6.1"
     },
     {
-      "ref": "fqdn==1.5.1"
+      "ref": "fqdn==1.6.0"
     },
     {
-      "ref": "frozendict==2.4.7"
+      "ref": "frozendict==2.5.1"
     },
     {
       "ref": "frozenlist==1.8.0"
@@ -5764,81 +6084,83 @@
       "dependsOn": [
         "Jinja2==3.1.6",
         "aiohttp==3.14.5",
-        "numpy==2.4.4",
-        "pandas==3.0.5",
+        "cloudpickle==3.1.3",
+        "numpy==2.5.5",
+        "pandas==3.1.2",
         "pyarrow==26.0.1",
-        "pytest-asyncio==1.4.0",
-        "pytest==9.1.1",
+        "pytest-asyncio==1.5.0",
+        "pytest==9.2.0",
         "requests==2.34.2",
-        "tqdm==4.70.1",
-        "urllib3==2.8.0",
+        "tqdm==4.70.2",
+        "urllib3==2.8.1",
         "yarl==1.25.1"
       ],
-      "ref": "fsspec==2026.2.0"
+      "ref": "fsspec==2026.9.0"
     },
     {
       "dependsOn": [
         "aiohttp==3.14.5",
-        "google-auth==2.49.2",
-        "googleapis-common-protos==1.75.1",
-        "grpcio==1.83.0",
-        "proto-plus==1.28.3",
-        "protobuf==7.35.1",
+        "google-auth==2.63.7",
+        "googleapis-common-protos==1.76.0",
+        "grpcio==1.86.1",
+        "opentelemetry-api==1.46.2",
+        "proto-plus==1.29.0",
+        "protobuf==7.37.0",
         "requests==2.34.2"
       ],
-      "ref": "google-api-core==2.34.0"
+      "ref": "google-api-core==2.46.2"
     },
     {
       "dependsOn": [
-        "google-api-core==2.34.0",
-        "google-auth-httplib2==0.3.1",
-        "google-auth==2.49.2",
+        "google-api-core==2.46.2",
+        "google-auth-httplib2==0.4.4",
+        "google-auth==2.63.7",
         "httplib2==0.32.1",
         "uritemplate==4.2.0"
       ],
-      "ref": "google-api-python-client==2.194.0"
+      "ref": "google-api-python-client==2.204.1"
     },
     {
       "dependsOn": [
-        "google-auth==2.49.2",
+        "google-auth==2.63.7",
         "httplib2==0.32.1"
       ],
-      "ref": "google-auth-httplib2==0.3.1"
+      "ref": "google-auth-httplib2==0.4.4"
     },
     {
       "dependsOn": [
-        "click==8.4.2",
-        "google-auth==2.49.2",
+        "click==8.5.1",
+        "google-auth==2.63.7",
         "requests-oauthlib==2.0.0"
       ],
-      "ref": "google-auth-oauthlib==1.3.1"
+      "ref": "google-auth-oauthlib==1.6.0"
     },
     {
       "dependsOn": [
         "aiohttp==3.14.5",
-        "cryptography==50.0.2",
-        "grpcio==1.83.0",
-        "packaging==26.3",
+        "cryptography==51.0.1",
+        "grpcio==1.86.1",
+        "packaging==26.4",
         "pyasn1_modules==0.4.2",
-        "pytest-asyncio==1.4.0",
-        "pytest==9.1.1",
+        "pytest-asyncio==1.5.0",
+        "pytest==9.2.0",
         "requests==2.34.2",
-        "urllib3==2.8.0"
+        "urllib3==2.8.1"
       ],
-      "ref": "google-auth==2.49.2"
+      "ref": "google-auth==2.63.7"
     },
     {
       "dependsOn": [
-        "grpcio==1.83.0",
-        "protobuf==7.35.1"
+        "grpcio==1.86.1",
+        "protobuf==7.37.0"
       ],
-      "ref": "googleapis-common-protos==1.75.1"
+      "ref": "googleapis-common-protos==1.76.0"
     },
     {
       "dependsOn": [
         "typing_extensions==4.16.0"
       ],
-      "ref": "grpcio==1.83.0"
+      "ref": "grpcio==1.86.1"
     },
     {
       "ref": "h11==0.16.0"
@@ -5852,9 +6174,9 @@
     },
     {
       "dependsOn": [
-        "pytest==9.1.1"
+        "pytest==9.2.0"
       ],
-      "ref": "hf-xet==1.6.0"
+      "ref": "hf-xet==1.8.2"
     },
     {
       "ref": "hf_transfer==0.1.9"
@@ -5864,7 +6186,16 @@
     },
     {
       "dependsOn": [
-        "anyio==4.14.2",
+        "anyio==4.16.0",
+        "h11==0.16.0",
+        "h2==4.4.1",
+        "truststore==0.10.5"
+      ],
+      "ref": "httpcore2==2.18.1"
+    },
+    {
+      "dependsOn": [
+        "anyio==4.16.0",
         "certifi==2026.11.20",
         "h11==0.16.0",
         "h2==4.4.1"
@@ -5873,61 +6204,74 @@
     },
     {
       "dependsOn": [
-        "pyparsing==3.3.2"
+        "pyparsing==3.3.4"
       ],
       "ref": "httplib2==0.32.1"
     },
     {
-      "ref": "httptools==0.8.0"
+      "ref": "httptools==0.9.0"
     },
     {
       "dependsOn": [
-        "Pygments==2.20.0",
-        "anyio==4.14.2",
+        "Pygments==2.21.0",
+        "anyio==4.16.0",
+        "click==8.5.1",
+        "h2==4.4.1",
+        "httpcore2==2.18.1",
+        "idna==3.22",
+        "rich==15.0.0",
+        "truststore==0.10.5",
+        "typing_extensions==4.16.0"
+      ],
+      "ref": "httpx2==2.18.1"
+    },
+    {
+      "dependsOn": [
+        "Pygments==2.21.0",
+        "anyio==4.16.0",
         "certifi==2026.11.20",
-        "click==8.4.2",
+        "click==8.5.1",
         "h2==4.4.1",
         "httpcore==1.0.9",
-        "idna==3.20",
+        "idna==3.22",
         "rich==15.0.0"
       ],
-      "ref": "httpx==0.28.1"
+      "ref": "httpx==0.29.0"
     },
     {
       "dependsOn": [
         "Jinja2==3.1.6",
-        "PyYAML==6.0.4",
-        "click==8.4.2",
-        "fastapi==0.136.1",
-        "filelock==4.3.1",
-        "fsspec==2026.2.0",
-        "hf-xet==1.6.0",
-        "httpx==0.28.1",
-        "numpy==2.4.4",
-        "packaging==26.3",
+        "PyYAML==6.0.5",
+        "click==8.5.1",
+        "fastapi==0.168.2",
+        "filelock==4.6.1",
+        "fsspec==2026.9.0",
+        "hf-xet==1.8.2",
+        "httpx2==2.18.1",
+        "numpy==2.5.5",
+        "packaging==26.4",
         "pillow==13.0.0",
-        "pytest-asyncio==1.4.0",
-        "pytest==9.1.1",
+        "pytest-asyncio==1.5.0",
+        "pytest==9.2.0",
         "requests==2.34.2",
         "safetensors==0.8.0",
-        "torch==2.13.0",
-        "tqdm==4.70.1",
-        "typing_extensions==4.16.0",
-        "urllib3==2.8.0"
+        "torch==2.16.0",
+        "tqdm==4.70.2",
+        "typing_extensions==4.16.0"
       ],
-      "ref": "huggingface_hub==1.27.0"
+      "ref": "huggingface_hub==2.8.0"
     },
     {
       "ref": "hyperframe==6.1.0"
     },
     {
       "dependsOn": [
-        "pytest==9.1.1"
+        "pytest==9.2.0"
       ],
-      "ref": "idna==3.20"
+      "ref": "idna==3.22"
     },
     {
-      "ref": "iniconfig==2.3.0"
+      "ref": "iniconfig==2.3.1"
     },
     {
       "dependsOn": [
@@ -5936,10 +6280,20 @@
       "ref": "isoduration==20.11.0"
     },
     {
-      "ref": "joblib==1.5.3"
+      "dependsOn": [
+        "cloudpickle==3.1.3",
+        "numpy==2.5.5",
+        "pandas==3.1.2",
+        "psutil==7.2.2",
+        "pytest-asyncio==1.5.0",
+        "pytest==9.2.0",
+        "threadpoolctl==3.8.0",
+        "tqdm==4.70.2"
+      ],
+      "ref": "joblib==1.6.0"
     },
     {
-      "ref": "jsonpointer==3.1.1"
+      "ref": "jsonpointer==3.12"
     },
     {
       "dependsOn": [
@@ -5950,16 +6304,16 @@
     {
       "dependsOn": [
         "attrs==26.1.0",
-        "fqdn==1.5.1",
-        "idna==3.20",
+        "fqdn==1.6.0",
+        "idna==3.22",
         "isoduration==20.11.0",
-        "jsonpointer==3.1.1",
+        "jsonpointer==3.12",
         "jsonschema-specifications==2025.9.1",
         "referencing==0.37.0",
         "rfc3339-validator==0.1.4",
         "rfc3986-validator==0.1.1",
         "rfc3987-syntax==1.1.0",
-        "rpds-py==2026.6.3",
+        "rpds-py==2026.9.1",
         "uri-template==1.3.0",
         "webcolors==25.10.0"
       ],
@@ -5967,35 +6321,47 @@
     },
     {
       "dependsOn": [
-        "regex==2026.7.19"
+        "PyYAML==6.0.5",
+        "huggingface_hub==2.8.0",
+        "numpy==2.5.5",
+        "packaging==26.4",
+        "tomlkit==0.15.3",
+        "torch==2.16.0",
+        "typing_extensions==4.16.0"
+      ],
+      "ref": "kernels==0.19.3"
+    },
+    {
+      "dependsOn": [
+        "regex==2026.12.10"
       ],
       "ref": "lark==1.3.1"
     },
     {
       "dependsOn": [
         "boolean.py==5.0",
-        "pytest==9.1.1"
+        "pytest==9.2.0"
       ],
       "ref": "license-expression==30.4.4"
     },
     {
-      "ref": "llguidance==1.8.0"
+      "ref": "llguidance==1.10.1"
     },
     {
       "dependsOn": [
         "beautifulsoup4==4.15.0"
       ],
-      "ref": "lxml==6.1.3"
+      "ref": "lxml==6.2.1"
     },
     {
       "dependsOn": [
-        "PyYAML==6.0.4",
+        "PyYAML==6.0.5",
         "mdurl==0.1.2",
         "psutil==7.2.2",
-        "pytest==9.1.1",
+        "pytest==9.2.0",
         "requests==2.34.2"
       ],
-      "ref": "markdown-it-py==4.2.0"
+      "ref": "markdown-it-py==4.4.0"
     },
     {
       "ref": "mdurl==0.1.2"
@@ -6004,93 +6370,112 @@
       "dependsOn": [
         "cffi==2.1.1"
       ],
-      "ref": "miniaudio==1.71"
-    },
-    {
-      "dependsOn": [
-        "fastapi==0.136.1",
-        "huggingface_hub==1.27.0",
-        "miniaudio==1.71",
-        "mlx-lm==0.31.3",
-        "mlx==0.32.4",
-        "numpy==2.4.4",
-        "pytest-asyncio==1.4.0",
-        "pytest==9.1.1",
-        "python-multipart==0.0.34",
-        "scipy==1.18.0",
-        "sentencepiece==0.2.2",
-        "setuptools==84.2.1",
-        "sounddevice==0.5.5",
-        "tqdm==4.70.1",
-        "transformers==5.15.0",
-        "uvicorn==0.46.0"
-      ],
-      "ref": "mlx-audio==0.4.8"
+      "ref": "miniaudio==1.73"
     },
     {
       "dependsOn": [
         "Jinja2==3.1.6",
-        "PyYAML==6.0.4",
-        "datasets==4.8.5",
-        "mlx==0.32.4",
-        "numpy==2.4.4",
-        "protobuf==7.35.1",
-        "sentencepiece==0.2.2",
-        "tqdm==4.70.1",
-        "transformers==5.15.0"
-      ],
-      "ref": "mlx-lm==0.31.3"
-    },
-    {
-      "ref": "mlx-metal==0.32.4"
-    },
-    {
-      "dependsOn": [
-        "datasets==4.8.5",
-        "fastapi==0.136.1",
-        "llguidance==1.8.0",
-        "miniaudio==1.71",
-        "mlx-audio==0.4.8",
-        "mlx==0.32.4",
-        "numpy==2.4.4",
-        "opencv-python==5.0.0.93",
+        "PyYAML==6.0.5",
+        "Pygments==2.21.0",
+        "anyio==4.16.0",
+        "certifi==2026.11.20",
+        "fastapi==0.168.2",
+        "filelock==4.6.1",
+        "fsspec==2026.9.0",
+        "httpx2==2.18.1",
+        "huggingface_hub==2.8.0",
+        "miniaudio==1.73",
+        "mlx-lm==0.32.2",
+        "mlx==0.32.5",
+        "numpy==2.5.5",
+        "opentelemetry-api==1.46.2",
         "pillow==13.0.0",
-        "python-multipart==0.0.34",
+        "pytest-asyncio==1.5.0",
+        "pytest==9.2.0",
+        "python-multipart==0.0.36",
         "requests==2.34.2",
-        "sentencepiece==0.2.2",
-        "sounddevice==0.5.5",
-        "starlette==1.6.0",
-        "tqdm==4.70.1",
-        "transformers==5.15.0",
-        "uvicorn==0.46.0",
-        "websockets==17.0.1"
+        "scipy==1.18.1",
+        "sentencepiece==0.2.3",
+        "sounddevice==0.5.6",
+        "tqdm==4.70.2",
+        "transformers==5.27.1",
+        "urllib3==2.8.1",
+        "uvicorn==0.58.0"
       ],
-      "ref": "mlx-vlm==0.6.17"
+      "ref": "mlx-audio==0.6.12"
     },
     {
       "dependsOn": [
-        "mlx-metal==0.32.4",
-        "numpy==2.4.4",
-        "torch==2.13.0",
+        "Jinja2==3.1.6",
+        "PyYAML==6.0.5",
+        "datasets==5.2.0",
+        "mlx==0.32.5",
+        "numpy==2.5.5",
+        "pillow==13.0.0",
+        "protobuf==7.37.0",
+        "sentencepiece==0.2.3",
+        "tqdm==4.70.2",
+        "transformers==5.27.1"
+      ],
+      "ref": "mlx-lm==0.32.2"
+    },
+    {
+      "ref": "mlx-metal==0.32.5"
+    },
+    {
+      "dependsOn": [
+        "Jinja2==3.1.6",
+        "PyYAML==6.0.5",
+        "cryptography==51.0.1",
+        "datasets==5.2.0",
+        "fastapi==0.168.2",
+        "httpx2==2.18.1",
+        "httpx==0.29.0",
+        "llguidance==1.10.1",
+        "miniaudio==1.73",
+        "mlx-audio==0.6.12",
+        "mlx==0.32.5",
+        "numpy==2.5.5",
+        "opencv-python==5.1.0.95",
+        "pillow==13.0.0",
+        "pytest==9.2.0",
+        "python-multipart==0.0.36",
+        "requests==2.34.2",
+        "sentencepiece==0.2.3",
+        "sounddevice==0.5.6",
+        "starlette==1.10.0",
+        "tqdm==4.70.2",
+        "transformers==5.27.1",
+        "uvicorn==0.58.0",
+        "websockets==17.4"
+      ],
+      "ref": "mlx-vlm==0.8.5"
+    },
+    {
+      "dependsOn": [
+        "mlx-metal==0.32.5",
+        "numpy==2.5.5",
+        "pytest==9.2.0",
+        "torch==2.16.0",
         "typing_extensions==4.16.0"
       ],
-      "ref": "mlx==0.32.4"
+      "ref": "mlx==0.32.5"
     },
     {
       "dependsOn": [
-        "pytest==9.1.1",
+        "pytest==9.2.0",
         "wheel==0.48.0"
       ],
       "ref": "mpmath==1.3.0"
     },
     {
       "dependsOn": [
-        "PyYAML==6.0.4"
+        "PyYAML==6.0.5"
       ],
-      "ref": "msgspec==0.22.0"
+      "ref": "msgspec==0.23.0"
     },
     {
-      "ref": "multidict==7.2.1"
+      "ref": "multidict==7.3.0"
     },
     {
       "dependsOn": [
@@ -6103,135 +6488,139 @@
     },
     {
       "dependsOn": [
-        "packaging==26.3",
-        "pandas==3.0.5",
+        "packaging==26.4",
+        "pandas==3.1.2",
         "pyarrow==26.0.1"
       ],
-      "ref": "narwhals==2.24.0"
+      "ref": "narwhals==2.31.0"
     },
     {
       "dependsOn": [
-        "lxml==6.1.3",
-        "numpy==2.4.4",
-        "pandas==3.0.5",
+        "lxml==6.2.1",
+        "numpy==2.5.5",
+        "pandas==3.1.2",
         "pillow==13.0.0",
-        "pytest==9.1.1",
-        "scikit-learn==1.9.0",
-        "scipy==1.18.0",
+        "pytest==9.2.0",
+        "scikit-learn==1.10.0",
+        "scipy==1.18.1",
         "sympy==1.14.0",
         "wheel==0.48.0"
       ],
-      "ref": "networkx==3.6.1"
+      "ref": "networkx==3.7"
     },
     {
-      "ref": "numpy==2.4.4"
+      "ref": "numpy==2.5.5"
     },
     {
       "dependsOn": [
-        "cryptography==50.0.2"
+        "cryptography==51.0.1"
       ],
       "ref": "oauthlib==4.0.1"
     },
     {
       "dependsOn": [
-        "numpy==2.4.4"
+        "numpy==2.5.5"
       ],
-      "ref": "opencv-python==5.0.0.93"
+      "ref": "opencv-python==5.1.0.95"
     },
     {
       "dependsOn": [
-        "pytest==9.1.1",
+        "typing_extensions==4.16.0"
+      ],
+      "ref": "opentelemetry-api==1.46.2"
+    },
+    {
+      "dependsOn": [
+        "pytest==9.2.0",
         "setuptools==84.2.1",
         "wheel==0.48.0"
       ],
       "ref": "packageurl-python==0.17.6"
     },
     {
-      "ref": "packaging==26.3"
+      "ref": "packaging==26.4"
     },
     {
       "dependsOn": [
         "Jinja2==3.1.6",
         "beautifulsoup4==4.15.0",
-        "fsspec==2026.2.0",
-        "lxml==6.1.3",
-        "numpy==2.4.4",
+        "fsspec==2026.9.0",
+        "lxml==6.2.1",
+        "numpy==2.5.5",
         "pyarrow==26.0.1",
-        "pytest==9.1.1",
-        "python-dateutil==2.9.0.post0",
+        "pytest==9.2.0",
+        "python-dateutil==4.0.0",
         "pytz==2026.6",
-        "scipy==1.18.0",
+        "scipy==1.18.1",
         "tzdata==2026.6"
       ],
-      "ref": "pandas==3.0.5"
+      "ref": "pandas==3.1.2"
     },
     {
-      "ref": "peewee==4.3.0"
+      "ref": "peewee==4.5.3"
     },
     {
       "dependsOn": [
         "defusedxml==0.7.1",
-        "packaging==26.3",
+        "packaging==26.4",
         "psutil==7.2.2",
         "pyarrow==26.0.1",
-        "pytest==9.1.1",
+        "pytest==9.2.0",
         "setuptools==84.2.1"
       ],
       "ref": "pillow==13.0.0"
     },
     {
       "dependsOn": [
-        "packaging==26.3",
-        "pyparsing==3.3.2",
-        "pytest==9.1.1"
+        "packaging==26.4",
+        "pyparsing==3.3.4",
+        "pytest==9.2.0"
       ],
       "ref": "pip-requirements-parser==32.0.1"
     },
     {
-      "ref": "pip==26.2.2"
+      "ref": "pip==26.3.1"
     },
     {
-      "ref": "platformdirs==4.11.3"
+      "ref": "platformdirs==4.15.1"
     },
     {
-      "dependsOn": [
-        "pytest==9.1.1"
-      ],
-      "ref": "pluggy==1.6.0"
+      "ref": "pluggy==1.7.0"
     },
     {
       "dependsOn": [
-        "pytest==9.1.1",
-        "redis==7.4.0"
+        "pytest==9.2.0",
+        "redis==8.2.1",
+        "typing_extensions==4.16.0"
       ],
-      "ref": "portalocker==3.2.0"
+      "ref": "portalocker==4.5.0"
     },
     {
       "dependsOn": [
         "certifi==2026.11.20",
-        "pytest-asyncio==1.4.0",
-        "pytest==9.1.1",
+        "pytest-asyncio==1.5.0",
+        "pytest==9.2.0",
         "typing_extensions==4.16.0"
       ],
-      "ref": "primp==1.3.1"
+      "ref": "primp==2.0.2"
     },
     {
       "ref": "propcache==0.5.4"
     },
     {
       "dependsOn": [
-        "google-api-core==2.34.0",
-        "protobuf==7.35.1"
+        "google-api-core==2.46.2",
+        "protobuf==7.37.0"
       ],
-      "ref": "proto-plus==1.28.3"
+      "ref": "proto-plus==1.29.0"
     },
     {
-      "ref": "protobuf==7.35.1"
+      "ref": "protobuf==7.37.0"
     },
     {
       "dependsOn": [
-        "packaging==26.3",
-        "pytest==9.1.1",
+        "packaging==26.4",
+        "pytest==9.2.0",
         "requests==2.34.2",
         "setuptools==84.2.1",
         "wheel==0.48.0"
@@ -6242,7 +6631,7 @@
       "dependsOn": [
         "defusedxml==0.7.1"
       ],
-      "ref": "py-serializable==2.1.0"
+      "ref": "py-serializable==2.2.0"
     },
     {
       "ref": "pyarrow==26.0.1"
@@ -6257,100 +6646,103 @@
       "ref": "pyasn1_modules==0.4.2"
     },
     {
-      "ref": "pycparser==3.0"
+      "ref": "pycparser==3.12"
     },
     {
       "dependsOn": [
         "annotated-types==0.8.0",
-        "pydantic_core==2.46.3",
-        "typing-inspection==0.4.4",
+        "pydantic_core==2.50.5",
+        "typing-inspection==0.4.5",
         "typing_extensions==4.16.0",
         "tzdata==2026.6"
       ],
-      "ref": "pydantic==2.13.3"
+      "ref": "pydantic==2.14.4"
     },
     {
       "dependsOn": [
         "typing_extensions==4.16.0"
       ],
-      "ref": "pydantic_core==2.46.3"
+      "ref": "pydantic_core==2.50.5"
     },
     {
-      "ref": "pyflakes==3.4.0"
+      "ref": "pyflakes==4.1.0"
     },
     {
       "dependsOn": [
         "Jinja2==3.1.6"
       ],
-      "ref": "pyparsing==3.3.2"
+      "ref": "pyparsing==3.3.4"
     },
     {
       "dependsOn": [
-        "pytest==9.1.1",
+        "pytest==9.2.0",
         "typing_extensions==4.16.0"
       ],
-      "ref": "pytest-asyncio==1.4.0"
+      "ref": "pytest-asyncio==1.5.0"
     },
     {
       "dependsOn": [
-        "Pygments==2.20.0",
+        "PyYAML==6.0.5",
+        "Pygments==2.21.0",
         "attrs==26.1.0",
-        "iniconfig==2.3.0",
-        "packaging==26.3",
-        "pluggy==1.6.0",
+        "iniconfig==2.3.1",
+        "numpy==2.5.5",
+        "packaging==26.4",
+        "pluggy==1.7.0",
         "requests==2.34.2",
         "setuptools==84.2.1"
       ],
-      "ref": "pytest==9.1.1"
+      "ref": "pytest==9.2.0"
     },
     {
       "dependsOn": [
-        "six==1.17.0"
+        "tzdata==2026.6"
       ],
-      "ref": "python-dateutil==2.9.0.post0"
+      "ref": "python-dateutil==4.0.0"
     },
     {
       "dependsOn": [
-        "click==8.4.2"
+        "click==8.5.1"
       ],
       "ref": "python-dotenv==1.2.4"
     },
     {
-      "ref": "python-multipart==0.0.34"
+      "ref": "python-multipart==0.0.36"
     },
     {
       "ref": "pytz==2026.6"
     },
     {
       "dependsOn": [
-        "grpcio==1.83.0",
-        "httpx==0.28.1",
-        "numpy==2.4.4",
-        "portalocker==3.2.0",
-        "protobuf==7.35.1",
-        "pydantic==2.13.3",
-        "urllib3==2.8.0"
+        "grpcio==1.86.1",
+        "httpx==0.29.0",
+        "numpy==2.5.5",
+        "portalocker==4.5.0",
+        "protobuf==7.37.0",
+        "pydantic==2.14.4",
+        "urllib3==2.8.1"
       ],
-      "ref": "qdrant-client==1.19.1"
+      "ref": "qdrant-client==1.20.1"
     },
     {
       "dependsOn": [
-        "cryptography==50.0.2",
+        "cryptography==51.0.1",
+        "opentelemetry-api==1.46.2",
         "requests==2.34.2",
         "xxhash==4.1.0"
       ],
-      "ref": "redis==7.4.0"
+      "ref": "redis==8.2.1"
     },
     {
       "dependsOn": [
         "attrs==26.1.0",
-        "rpds-py==2026.6.3",
+        "rpds-py==2026.9.1",
         "typing_extensions==4.16.0"
       ],
       "ref": "referencing==0.37.0"
     },
     {
-      "ref": "regex==2026.7.19"
+      "ref": "regex==2026.12.10"
     },
     {
       "dependsOn": [
@@ -6362,10 +6754,10 @@
     {
       "dependsOn": [
         "certifi==2026.11.20",
-        "chardet==5.2.0",
+        "chardet==7.7.0",
         "charset-normalizer==3.5.3",
-        "idna==3.20",
-        "urllib3==2.8.0"
+        "idna==3.22",
+        "urllib3==2.8.1"
       ],
       "ref": "requests==2.34.2"
     },
@@ -6381,87 +6773,82 @@
     {
       "dependsOn": [
         "lark==1.3.1",
-        "pytest==9.1.1"
+        "pytest==9.2.0"
       ],
       "ref": "rfc3987-syntax==1.1.0"
     },
     {
       "dependsOn": [
-        "Pygments==2.20.0",
-        "markdown-it-py==4.2.0"
+        "Pygments==2.21.0",
+        "markdown-it-py==4.4.0"
       ],
       "ref": "rich==15.0.0"
     },
     {
-      "ref": "rpds-py==2026.6.3"
+      "ref": "rpds-py==2026.9.1"
     },
     {
       "dependsOn": [
-        "fsspec==2026.2.0",
-        "huggingface_hub==1.27.0",
-        "mlx==0.32.4",
-        "numpy==2.4.4",
-        "pytest==9.1.1",
-        "torch==2.13.0"
+        "fsspec==2026.9.0",
+        "huggingface_hub==2.8.0",
+        "mlx==0.32.5",
+        "numpy==2.5.5",
+        "pytest==9.2.0",
+        "torch==2.16.0"
       ],
       "ref": "safetensors==0.8.0"
     },
     {
       "dependsOn": [
-        "joblib==1.5.3",
-        "narwhals==2.24.0",
-        "numpy==2.4.4",
-        "pandas==3.0.5",
-        "pillow==13.0.0",
-        "pyarrow==26.0.1",
-        "pytest==9.1.1",
-        "rich==15.0.0",
-        "scipy==1.18.0",
-        "threadpoolctl==3.6.0"
+        "joblib==1.6.0",
+        "narwhals==2.31.0",
+        "numpy==2.5.5",
+        "scipy==1.18.1",
+        "threadpoolctl==3.8.0"
       ],
-      "ref": "scikit-learn==1.9.0"
+      "ref": "scikit-learn==1.10.0"
     },
     {
       "dependsOn": [
-        "click==8.4.2",
+        "click==8.5.1",
         "mpmath==1.3.0",
-        "numpy==2.4.4",
-        "pytest==9.1.1",
-        "threadpoolctl==3.6.0",
+        "numpy==2.5.5",
+        "pytest==9.2.0",
+        "threadpoolctl==3.8.0",
         "typing_extensions==4.16.0"
       ],
-      "ref": "scipy==1.18.0"
+      "ref": "scipy==1.18.1"
     },
     {
       "dependsOn": [
-        "datasets==4.8.5",
-        "huggingface_hub==1.27.0",
-        "numpy==2.4.4",
-        "pytest==9.1.1",
-        "scikit-learn==1.9.0",
-        "scipy==1.18.0",
-        "tokenizers==0.22.2",
-        "torch==2.13.0",
-        "tqdm==4.70.1",
-        "transformers==5.15.0",
+        "datasets==5.2.0",
+        "huggingface_hub==2.8.0",
+        "numpy==2.5.5",
+        "pytest==9.2.0",
+        "scikit-learn==1.10.0",
+        "scipy==1.18.1",
+        "tokenizers==0.23.3",
+        "torch==2.16.0",
+        "tqdm==4.70.2",
+        "transformers==5.27.1",
         "typing_extensions==4.16.0"
       ],
-      "ref": "sentence-transformers==6.1.0"
+      "ref": "sentence-transformers==6.3.0"
     },
     {
       "dependsOn": [
-        "numpy==2.4.4",
-        "protobuf==7.35.1",
-        "pytest==9.1.1"
+        "numpy==2.5.5",
+        "protobuf==7.37.0",
+        "pytest==9.2.0"
       ],
-      "ref": "sentencepiece==0.2.2"
+      "ref": "sentencepiece==0.2.3"
     },
     {
       "dependsOn": [
-        "filelock==4.3.1",
-        "packaging==26.3",
-        "pip==26.2.2",
-        "pytest==9.1.1",
+        "filelock==4.6.1",
+        "packaging==26.4",
+        "pip==26.3.1",
+        "pytest==9.2.0",
         "wheel==0.48.0"
       ],
       "ref": "setuptools==84.2.1"
@@ -6478,120 +6865,129 @@
     {
       "dependsOn": [
         "cffi==2.1.1",
-        "numpy==2.4.4"
+        "numpy==2.5.5"
       ],
-      "ref": "sounddevice==0.5.5"
+      "ref": "sounddevice==0.5.6"
     },
     {
-      "ref": "soupsieve==2.10"
+      "ref": "soupsieve==4.1.5"
     },
     {
       "dependsOn": [
         "Jinja2==3.1.6",
-        "PyYAML==6.0.4",
-        "anyio==4.14.2",
-        "httpx==0.28.1",
-        "python-multipart==0.0.34",
+        "PyYAML==6.0.5",
+        "anyio==4.16.0",
+        "httpx2==2.18.1",
+        "httpx==0.29.0",
+        "opentelemetry-api==1.46.2",
+        "python-multipart==0.0.36",
         "typing_extensions==4.16.0"
       ],
-      "ref": "starlette==1.6.0"
+      "ref": "starlette==1.10.0"
     },
     {
       "dependsOn": [
         "mpmath==1.3.0",
-        "pytest==9.1.1"
+        "pytest==9.2.0"
       ],
       "ref": "sympy==1.14.0"
     },
     {
-      "ref": "threadpoolctl==3.6.0"
+      "ref": "threadpoolctl==3.8.0"
     },
     {
       "dependsOn": [
-        "datasets==4.8.5",
-        "huggingface_hub==1.27.0",
-        "numpy==2.4.4",
-        "pytest-asyncio==1.4.0",
-        "pytest==9.1.1",
+        "datasets==5.2.0",
+        "huggingface_hub==2.8.0",
+        "numpy==2.5.5",
+        "pytest-asyncio==1.5.0",
+        "pytest==9.2.0",
         "requests==2.34.2"
       ],
-      "ref": "tokenizers==0.22.2"
+      "ref": "tokenizers==0.23.3"
+    },
+    {
+      "ref": "tomlkit==0.15.3"
     },
     {
       "dependsOn": [
         "Jinja2==3.1.6",
-        "PyYAML==6.0.4",
-        "filelock==4.3.1",
-        "fsspec==2026.2.0",
-        "networkx==3.6.1",
+        "PyYAML==6.0.5",
+        "filelock==4.6.1",
+        "fsspec==2026.9.0",
+        "networkx==3.7",
         "setuptools==84.2.1",
         "sympy==1.14.0",
         "typing_extensions==4.16.0"
       ],
-      "ref": "torch==2.13.0"
+      "ref": "torch==2.16.0"
     },
     {
       "dependsOn": [
-        "numpy==2.4.4",
+        "numpy==2.5.5",
         "pillow==13.0.0",
-        "scipy==1.18.0",
-        "torch==2.13.0"
+        "scipy==1.18.1",
+        "torch==2.16.0"
       ],
-      "ref": "torchvision==0.28.0"
+      "ref": "torchvision==0.29.2"
     },
     {
       "dependsOn": [
         "requests==2.34.2"
       ],
-      "ref": "tqdm==4.70.1"
+      "ref": "tqdm==4.70.2"
     },
     {
       "dependsOn": [
         "Jinja2==3.1.6",
-        "PyYAML==6.0.4",
+        "PyYAML==6.0.5",
         "beautifulsoup4==4.15.0",
-        "datasets==4.8.5",
-        "dill==0.4.1",
-        "fastapi==0.136.1",
-        "filelock==4.3.1",
-        "huggingface_hub==1.27.0",
-        "numpy==2.4.4",
-        "packaging==26.3",
+        "datasets==5.2.0",
+        "fastapi==0.168.2",
+        "filelock==4.6.1",
+        "huggingface_hub==2.8.0",
+        "kernels==0.19.3",
+        "numpy==2.5.5",
+        "packaging==26.4",
         "pillow==13.0.0",
-        "protobuf==7.35.1",
+        "protobuf==7.37.0",
         "psutil==7.2.2",
-        "pydantic==2.13.3",
-        "pytest-asyncio==1.4.0",
-        "pytest==9.1.1",
-        "regex==2026.7.19",
+        "pydantic==2.14.4",
+        "pytest-asyncio==1.5.0",
+        "pytest==9.2.0",
+        "regex==2026.12.10",
         "rich==15.0.0",
         "safetensors==0.8.0",
-        "scikit-learn==1.9.0",
-        "sentencepiece==0.2.2",
-        "starlette==1.6.0",
-        "tokenizers==0.22.2",
-        "torch==2.13.0",
-        "torchvision==0.28.0",
-        "tqdm==4.70.1",
-        "typer==0.27.1",
-        "urllib3==2.8.0",
-        "uvicorn==0.46.0"
+        "scikit-learn==1.10.0",
+        "sentencepiece==0.2.3",
+        "starlette==1.10.0",
+        "tokenizers==0.23.3",
+        "torch==2.16.0",
+        "torchvision==0.29.2",
+        "tqdm==4.70.2",
+        "typer==0.29.4",
+        "urllib3==2.8.1",
+        "uvicorn==0.58.0"
       ],
-      "ref": "transformers==5.15.0"
+      "ref": "transformers==5.27.1"
+    },
+    {
+      "ref": "truststore==0.10.5"
     },
     {
       "dependsOn": [
-        "annotated-doc==0.0.5",
+        "annotated-doc==0.0.7",
+        "pydantic==2.14.4",
         "rich==15.0.0",
         "shellingham==1.5.4"
       ],
-      "ref": "typer==0.27.1"
+      "ref": "typer==0.29.4"
     },
     {
       "dependsOn": [
         "typing_extensions==4.16.0"
       ],
-      "ref": "typing-inspection==0.4.4"
+      "ref": "typing-inspection==0.4.5"
     },
     {
       "ref": "typing_extensions==4.16.0"
@@ -6601,37 +6997,37 @@
     },
     {
       "dependsOn": [
-        "pytest==9.1.1",
+        "pytest==9.2.0",
         "tzdata==2026.6"
       ],
-      "ref": "tzlocal==5.4.4"
+      "ref": "tzlocal==5.4.5"
     },
     {
       "dependsOn": [
         "certifi==2026.11.20",
-        "datasets==4.8.5",
-        "filelock==4.3.1",
+        "datasets==5.2.0",
+        "filelock==4.6.1",
         "hf_transfer==0.1.9",
-        "huggingface_hub==1.27.0",
-        "mlx-lm==0.31.3",
-        "mlx-vlm==0.6.17",
-        "mlx==0.32.4",
-        "msgspec==0.22.0",
-        "numpy==2.4.4",
-        "packaging==26.3",
+        "huggingface_hub==2.8.0",
+        "mlx-lm==0.32.2",
+        "mlx-vlm==0.8.5",
+        "mlx==0.32.5",
+        "msgspec==0.23.0",
+        "numpy==2.5.5",
+        "packaging==26.4",
         "pillow==13.0.0",
-        "protobuf==7.35.1",
+        "protobuf==7.37.0",
         "psutil==7.2.2",
-        "regex==2026.7.19",
+        "regex==2026.12.10",
         "requests==2.34.2",
-        "sentencepiece==0.2.2",
-        "torch==2.13.0",
-        "tqdm==4.70.1",
-        "transformers==5.15.0",
+        "sentencepiece==0.2.3",
+        "torch==2.16.0",
+        "tqdm==4.70.2",
+        "transformers==5.27.1",
         "typing_extensions==4.16.0",
         "wheel==0.48.0"
       ],
-      "ref": "unsloth_zoo==2026.11.8"
+      "ref": "unsloth_zoo==2026.12.8"
     },
     {
       "ref": "uri-template==1.3.0"
@@ -6643,45 +7039,45 @@
       "dependsOn": [
         "h2==4.4.1"
       ],
-      "ref": "urllib3==2.8.0"
+      "ref": "urllib3==2.8.1"
     },
     {
       "dependsOn": [
-        "PyYAML==6.0.4",
-        "click==8.4.2",
+        "PyYAML==6.0.5",
+        "click==8.5.1",
         "h11==0.16.0",
-        "httptools==0.8.0",
+        "httptools==0.9.0",
         "python-dotenv==1.2.4",
-        "typing_extensions==4.16.0",
-        "uvloop==0.22.1",
-        "watchfiles==1.2.0",
-        "websockets==17.0.1"
+        "uvloop==0.24.0",
+        "watchfiles==1.3.0",
+        "websockets==17.4"
       ],
-      "ref": "uvicorn==0.46.0"
+      "ref": "uvicorn==0.58.0"
     },
     {
       "dependsOn": [
         "aiohttp==3.14.5",
+        "packaging==26.4",
         "psutil==7.2.2",
         "setuptools==84.2.1"
       ],
-      "ref": "uvloop==0.22.1"
+      "ref": "uvloop==0.24.0"
     },
     {
       "dependsOn": [
-        "anyio==4.14.2"
+        "anyio==4.16.0"
       ],
-      "ref": "watchfiles==1.2.0"
+      "ref": "watchfiles==1.3.0"
     },
     {
       "ref": "webcolors==25.10.0"
     },
     {
-      "ref": "websockets==17.0.1"
+      "ref": "websockets==17.4"
     },
     {
       "dependsOn": [
-        "packaging==26.3"
+        "packaging==26.4"
       ],
       "ref": "wheel==0.48.0"
     },
@@ -6690,29 +7086,31 @@
     },
     {
       "dependsOn": [
-        "idna==3.20",
-        "multidict==7.2.1",
+        "idna==3.22",
+        "multidict==7.3.0",
         "propcache==0.5.4"
       ],
       "ref": "yarl==1.25.1"
     },
     {
       "dependsOn": [
+        "Jinja2==3.1.6",
         "beautifulsoup4==4.15.0",
-        "curl_cffi==0.16.0",
-        "frozendict==2.4.7",
-        "multitasking==0.0.13",
-        "numpy==2.4.4",
-        "pandas==3.0.5",
-        "peewee==4.3.0",
-        "platformdirs==4.11.3",
-        "protobuf==7.35.1",
+        "curl_cffi==0.17.1",
+        "lxml==6.2.1",
+        "numpy==2.5.5",
+        "pandas==3.1.2",
+        "peewee==4.5.3",
+        "platformdirs==4.15.1",
+        "protobuf==7.37.0",
+        "pytest==9.2.0",
         "pytz==2026.6",
         "requests==2.34.2",
-        "scipy==1.18.0",
-        "websockets==17.0.1"
+        "scikit-learn==1.10.0",
+        "scipy==1.18.1",
+        "websockets==17.4"
       ],
-      "ref": "yfinance==1.3.0"
+      "ref": "yfinance==1.8.0"
     }
   ],
   "metadata": {
@@ -6765,7 +7163,7 @@
           ],
           "name": "cyclonedx-py",
           "type": "application",
-          "version": "7.3.1"
+          "version": "9.0.2"
         },
         {
           "description": "Python library for CycloneDX",
@@ -6814,7 +7212,7 @@
           ],
           "name": "cyclonedx-python-lib",
           "type": "library",
-          "version": "11.12.0"
+          "version": "11.14.0"
         }
       ]
     }

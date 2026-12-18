@@ -52,6 +52,8 @@ def setup_logging(log_file: str = "/opt/jarvis/logs/jarvis-api.log") -> None:
     for noisy in (
         "httpx",
         "httpcore",
+        "httpx2",
+        "httpcore2",
         "primp",
         "sentence_transformers",
         "apscheduler",

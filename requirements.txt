@@ -2,41 +2,41 @@
 # Install: source venv/bin/activate && pip install -r requirements.txt
 
 # ── Web framework / API ────────────────────────────────────────────────────
-fastapi==0.136.1
-uvicorn[standard]==0.46.0
-python-multipart==0.0.34
-httpx==0.28.1
-pydantic==2.13.3
+fastapi==0.168.2
+uvicorn[standard]==0.58.0
+python-multipart==0.0.36
+httpx==0.29.0
+pydantic==2.14.4
 python-dotenv==1.2.4
 
 # ── Storage / infra clients ────────────────────────────────────────────────
-redis==7.4.0
-qdrant-client==1.19.1
+redis==8.2.1
+qdrant-client==1.20.1
 
 # ── Embeddings (RAG + memory search) ───────────────────────────────────────
-sentence-transformers==6.1.0
-torch==2.13.0
-torchvision==0.28.0
-numpy==2.4.4
+sentence-transformers==6.3.0
+torch==2.16.0
+torchvision==0.29.2
+numpy==2.5.5
 
 # ── Google Workspace (Gmail + Calendar) ────────────────────────────────────
-google-api-python-client==2.194.0
-google-auth==2.49.2
-google-auth-httplib2==0.3.1
-google-auth-oauthlib==1.3.1
+google-api-python-client==2.204.1
+google-auth==2.63.7
+google-auth-httplib2==0.4.4
+google-auth-oauthlib==1.6.0
 
 # ── Web search ──────────────────────────────────────────────────────────────
-ddgs==9.14.1
+ddgs==9.16.1
 
 # ── Trading / portfolio ─────────────────────────────────────────────────────
-yfinance==1.3.0
+yfinance==1.8.0
 
 # ── Scheduling (briefing, reflection loop) ──────────────────────────────────
 APScheduler==3.11.3
 pytz==2026.6
 
 # ── Push notifications (APNs JWT signing) ───────────────────────────────────
-cryptography==50.0.2
+cryptography==51.0.1
 
 # ── Vision pipeline (image handling) ────────────────────────────────────────
 pillow==13.0.0
@@ -54,38 +54,39 @@ pillow==13.0.0
 # génération tourne ici dans un thread de génération : l'échantillonnage rendait alors le
 # même quantile à chaque token, ce qui revient à du greedy et finit en boucle sur les
 # sorties longues. Ne pas redescendre sous 0.32.2 sans rétablir un sampler à clé portée.
-# 0.32.4 est en outre exigé par unsloth-zoo ci-dessous.
-mlx==0.32.4
-mlx-metal==0.32.4
-mlx-lm==0.31.3
+# unsloth-zoo ci-dessous épingle mlx à la version exacte : les deux montent ensemble, de
+# même que mlx-lm, mlx-vlm et transformers, qu'il plafonne.
+mlx==0.32.5
+mlx-metal==0.32.5
+mlx-lm==0.32.2
 # Noyaux MoE fusionnés pour le décodage (llm/moe_fusion.py, MOE_FUSED=yes) : routeur en un
 # lancement, experts en deux, vérifiés bit à bit contre mlx-lm au premier usage. Le reste
 # du paquet n'est pas utilisé. LGPL-3.0, utilisé comme bibliothèque sans modification.
-unsloth-zoo==2026.11.8
+unsloth-zoo==2026.12.8
 # mlx-vlm 0.6.16 est le PLANCHER pour l'encodeur visuel Qwen3-VL : en deçà, il appelle
 # `mx.repeat(seq_len, grid_thw[i, 0])` avec un nombre de répétitions sous forme de tableau
 # 0-d, que mlx 0.32 n'accepte plus (signature `repeats: int`). L'encodeur lève alors à
 # chaque image, ce qui coupe toute la vision — préchauffage compris.
-mlx-vlm==0.6.17
+mlx-vlm==0.8.5
 
 # ── Sécurité : SBOM + scan CVE (cve.py + grype) ─────────────────────────────
 # cyclonedx-bom génère la SBOM du venv pour le scan de vulnérabilités.
 # NE PAS RETIRER : sans lui, cve.py saute silencieusement le venv et on perd toute
 # visibilité sur les CVE des paquets Python (c'est ce qui est arrivé au rebuild du 14/08).
-cyclonedx-bom==7.3.1
+cyclonedx-bom==9.0.2
 
 # Transitifs épinglés à leur version corrigée (CVE hautes fermées le 14/08). Évite qu'un
 # futur rebuild ne redescende à une version vulnérable au gré de la résolution pip.
-urllib3==2.8.0
+urllib3==2.8.1
 pyasn1==0.6.5
 httplib2==0.32.1
-soupsieve==2.10.0
-filelock==4.3.1
+soupsieve==4.1.5
+filelock==4.6.1
 oauthlib==4.0.1
 
 # ── Tests (jarvis-core/tests/) ──────────────────────────────────────────────
 # Absents jusqu'au 21/08/2026 : la suite importait pytest sans qu'il soit déclaré ni
 # installé, donc elle ne pouvait pas tourner. `-m "not integration"` pour les tests
 # unitaires seuls, sans serveur.
-pytest==9.1.1
-pytest-asyncio==1.4.0
+pytest==9.2.0
+pytest-asyncio==1.5.0
